@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="" id="meta-csrf-token">
+    <title>Enterprise Operations Dashboard – SDBANK Enterprise Operations</title>
+    
+    <!-- Typography & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom Banking Stylesheets -->
+    <link rel="stylesheet" href="/assets/css/style.css?v=3.0.0">
+    <link rel="stylesheet" href="/assets/css/admin.css?v=3.0.0">
+</head>
+<body data-admin-page="dashboard">
+<div class="app-layout">
+    <!-- Staff Sidebar Navigation -->
+    <aside class="sidebar" id="admin-sidebar" style="background-color: #0c1a2e;">
+        <div class="sidebar-header" style="border-bottom-color: rgba(255, 255, 255, 0.08);">
+            <a href="/admin/index.html" class="brand-logo">
+                <i data-lucide="landmark" style="width: 22px; height: 22px; color: #60a5fa;"></i>
+                <span>SDBANK</span>
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/admin/index.html" class="nav-link active">
+                <i data-lucide="layout-grid"></i>
+                <span>Overview</span>
+            </a>
+            <a href="/admin/customers.php" class="nav-link">
+                <i data-lucide="users"></i>
+                <span>Customers</span>
+            </a>
+            <a href="/admin/approvals.php" class="nav-link">
+                <i data-lucide="check-square"></i>
+                <span>Approvals</span>
+            </a>
+            <a href="/admin/transactions.php" class="nav-link">
+                <i data-lucide="activity"></i>
+                <span>Ledger & Risk</span>
+            </a>
+            <a href="/admin/audit-logs.php" class="nav-link">
+                <i data-lucide="shield-alert"></i>
+                <span>Audit Logs</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer" style="border-top-color: rgba(255, 255, 255, 0.08);">
+            <div class="user-card-mini">
+                <div class="user-avatar" id="admin-user-avatar" style="background-color: #1e3a8a;">
+                    SA
+                </div>
+                <div class="user-info-text">
+                    <div class="user-name-text" id="admin-user-name">Staff Member</div>
+                    <div class="user-role-text" id="admin-user-role" style="color: #93c5fd; font-weight: 500; font-size: 11.5px;">
+                        Administrator
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 12px;">
+                <button type="button" class="btn btn-secondary btn-sm" style="width: 100%; justify-content: flex-start; color: #cbd5e1; border-color: rgba(255,255,255,0.12);" onclick="confirmAdminSignOut()">
+                    <i data-lucide="log-out" style="width: 14px; height: 14px;"></i>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" class="mobile-menu-btn" onclick="toggleAdminSidebar()" aria-label="Toggle Staff Navigation">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div class="page-breadcrumb">
+                    <span>Operations</span>
+                    <span>/</span>
+                    <span class="page-title-top">Overview</span>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span class="role-tag admin" id="topbar-clearance-tag">
+                    Staff
+                </span>
+
+                <div style="font-size: 13px; color: var(--text-muted); font-family: monospace;" id="utc-clock">
+                    --:-- UTC
+                </div>
+            </div>
+        </header>
+
+        <main class="content-body">
+            <div style="margin-bottom: 24px;">
+                <h1 style="font-size: 22px; font-weight: 700; color: var(--text-primary); margin: 0;">
+                    Operations Overview
+                </h1>
+            </div>
+
+            <!-- 7 Key Financial Metrics Grid -->
+            <div class="grid-cols-4" style="margin-bottom: 24px;">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-label">Total Customers</span>
+                        <div class="metric-icon-box" style="background: #eff6ff; color: #1d4ed8;">
+                            <i data-lucide="users" style="width: 18px; height: 18px;"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="metric-customers">0</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-label">Active Accounts</span>
+                        <div class="metric-icon-box" style="background: #f0fdf4; color: #16a34a;">
+                            <i data-lucide="credit-card" style="width: 18px; height: 18px;"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="metric-accounts">0</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-label">Pending Approvals</span>
+                        <div class="metric-icon-box" style="background: #fffbeb; color: #d97706;">
+                            <i data-lucide="clock" style="width: 18px; height: 18px;"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="metric-pending" style="color: #d97706;">0</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-label">Completed Transfers</span>
+                        <div class="metric-icon-box" style="background: #f5f3ff; color: #7c3aed;">
+                            <i data-lucide="check-circle-2" style="width: 18px; height: 18px;"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="metric-completed">0</div>
+                </div>
+            </div>
+
+            <div class="grid-cols-3" style="margin-bottom: 24px;">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-label">Total Volume</span>
+                        <div class="metric-icon-box" style="background: #eff6ff; color: #1d4ed8;">
+                            <i data-lucide="indian-rupee" style="width: 18px; height: 18px;"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="metric-volume">₹0.00</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-label">Failed Transactions</span>
+                        <div class="metric-icon-box" style="background: #fef2f2; color: #dc2626;">
+                            <i data-lucide="alert-octagon" style="width: 18px; height: 18px;"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="metric-failed" style="color: #dc2626;">0</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-label">Risk Alerts</span>
+                        <div class="metric-icon-box" style="background: #fef2f2; color: #dc2626;">
+                            <i data-lucide="shield-alert" style="width: 18px; height: 18px;"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="metric-alerts" style="color: #b91c1c;">0</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions & Audit Stream -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Recent System Activity</h3>
+                    <a href="/admin/audit-logs.php" class="btn btn-secondary btn-sm">View All</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="bank-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Action</th>
+                                <th>Operator / User</th>
+                                <th>IP Address</th>
+                                <th>Operational Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-audit-tbody">
+                            <tr>
+                                <td colspan="5" class="empty-state">Loading audit logs...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Customer Dossier Modal -->
+<div id="customer-dossier-modal" class="modal-overlay">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-header">
+            <h3 class="modal-title" style="display: flex; align-items: center; gap: 8px;">
+                <i data-lucide="user" style="width: 18px; height: 18px; color: var(--accent-600);"></i>
+                <span>Customer Dossier & KYC Profile</span>
+            </h3>
+            <button type="button" class="modal-close-btn" onclick="UI.closeModal('customer-dossier-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="grid-cols-2" style="margin-bottom: 20px;">
+                <div>
+                    <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Personal Information</div>
+                    <div style="font-size: 18px; font-weight: 700; color: var(--text-primary); margin-top: 4px;" id="dossier-name">-</div>
+                    <div style="font-size: 13px; color: var(--text-secondary); margin-top: 2px;" id="dossier-email">-</div>
+                    <div style="font-size: 13px; color: var(--text-secondary);" id="dossier-phone">-</div>
+                    <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">Permanent Account Number (PAN): <strong id="dossier-nid" style="font-family: monospace;">-</strong></div>
+                    <div style="font-size: 12.5px; color: var(--text-muted);">DOB: <span id="dossier-dob">-</span></div>
+                </div>
+                <div>
+                    <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Account & Status</div>
+                    <div style="margin-top: 6px;">Status: <span class="badge badge-success" id="dossier-status">-</span></div>
+                    <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 8px;">Registered Date: <span id="dossier-registered">-</span></div>
+                    <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;">Residential Address: <div id="dossier-address" style="color: var(--text-primary); font-weight: 500;">-</div></div>
+                </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px;">
+                <div style="font-size: 13.5px; font-weight: 600; margin-bottom: 12px;">Active Bank Accounts</div>
+                <div id="dossier-accounts-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="UI.closeModal('customer-dossier-modal')">Close Dossier</button>
+        </div>
+    </div>
+</div>
+
+<!-- Transaction Inspection Modal -->
+<div id="admin-tx-inspect-modal" class="modal-overlay">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h3 class="modal-title">Transaction Details & Surveillance</h3>
+            <button type="button" class="modal-close-btn" onclick="UI.closeModal('admin-tx-inspect-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="receipt-rows">
+                <div class="receipt-row">
+                    <span class="receipt-row-label">Reference ID:</span>
+                    <strong class="receipt-row-val" id="admin-inspect-ref" style="font-family: monospace;">-</strong>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-row-label">Timestamp:</span>
+                    <span class="receipt-row-val" id="admin-inspect-date">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-row-label">Account Holder:</span>
+                    <span class="receipt-row-val" id="admin-inspect-holder">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-row-label">Counterparty:</span>
+                    <span class="receipt-row-val" id="admin-inspect-counterparty">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-row-label">Type & Direction:</span>
+                    <span class="receipt-row-val" id="admin-inspect-type">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-row-label">Transaction Amount:</span>
+                    <strong class="receipt-row-val" id="admin-inspect-amount" style="font-size: 16px;">-</strong>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-row-label">Balance After:</span>
+                    <span class="receipt-row-val" id="admin-inspect-balance">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-row-label">Description:</span>
+                    <span class="receipt-row-val" id="admin-inspect-desc">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-row-label">Settlement Status:</span>
+                    <span class="receipt-row-val" id="admin-inspect-status">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-row-label">Risk Flagged:</span>
+                    <span class="receipt-row-val" id="admin-inspect-flag" style="color: var(--danger-600); font-weight: 600;">-</span>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="UI.closeModal('admin-tx-inspect-modal')">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Global Core JS Modules -->
+<script src="/assets/js/api.js?v=3.0.0"></script>
+<script src="/assets/js/ui.js?v=3.0.0"></script>
+<script src="/assets/js/admin.js?v=3.0.0"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        // Clock
+        updateClock();
+        setInterval(updateClock, 30000);
+
+        // Authenticate & Bootstrap Session
+        try {
+            const res = await API.get('/api/auth.php', { action: 'check-session' });
+            if (res.data && res.data.authenticated) {
+                const u = res.data.user;
+                if (u.role === 'user') {
+                    window.location.href = '/dashboard.php';
+                    return;
+                }
+                // Update profile display
+                const avatar = document.getElementById('admin-user-avatar');
+                const name = document.getElementById('admin-user-name');
+                const role = document.getElementById('admin-user-role');
+                const tag = document.getElementById('topbar-clearance-tag');
+
+                if (avatar) avatar.textContent = ((u.first_name || 'S')[0] + (u.last_name || 'A')[0]).toUpperCase();
+                if (name) name.textContent = `${u.first_name} ${u.last_name}`;
+                if (role) role.textContent = `Role: ${u.role}`;
+                if (tag) {
+                    tag.textContent = `${u.role.toUpperCase()} CLEARANCE`;
+                    tag.className = `role-tag ${u.role}`;
+                }
+
+                // Update CSRF meta
+                if (res.data.csrf_token) {
+                    const meta = document.getElementById('meta-csrf-token');
+                    if (meta) meta.setAttribute('content', res.data.csrf_token);
+                }
+
+                // Initialize dashboard metrics
+                loadAdminDashboard();
+            } else {
+                window.location.href = '/login.php';
+            }
+        } catch (e) {
+            // If checking session fails, allow admin.js to try loading dashboard
+            loadAdminDashboard();
+        }
+
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    });
+
+    function updateClock() {
+        const d = new Date();
+        const clock = document.getElementById('utc-clock');
+        if (clock) {
+            clock.textContent = d.toISOString().replace('T', ' ').substring(0, 16) + ' UTC';
+        }
+    }
+
+    function toggleAdminSidebar() {
+        const sidebar = document.getElementById('admin-sidebar');
+        if (sidebar) {
+            sidebar.classList.toggle('mobile-open');
+        }
+    }
+
+    function confirmAdminSignOut() {
+        UI.confirmModal(
+            'Staff Sign Out',
+            'Are you sure you want to terminate your authorized staff session?',
+            async () => {
+                try {
+                    await API.post('/api/auth.php?action=logout');
+                    window.location.href = '/login.php?logout=1';
+                } catch (e) {
+                    window.location.href = '/login.php';
+                }
+            },
+            'Terminate Session',
+            'btn-danger'
+        );
+    }
+</script>
+</body>
+</html>

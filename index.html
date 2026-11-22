@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="" id="meta-csrf-token">
+    <title>SDBANK – Sign In</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --primary: #0a192f;
+            --primary-hover: #13284c;
+            --accent: #1d4ed8;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 8px;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-color: #0a192f;
+            overflow-x: hidden;
+        }
+
+        /* Modern Bank Background Crossfade Slides */
+        .bg-slider-container {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            background-color: #0a192f;
+        }
+        .bg-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transform: scale(1.05);
+            transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1), transform 9s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: opacity, transform;
+        }
+        .bg-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .bg-dark-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(10, 25, 47, 0.72) 0%, rgba(15, 39, 68, 0.85) 100%);
+            pointer-events: none;
+        }
+
+        /* Modern Bank Scene Selector */
+        .bg-nav-pills {
+            position: fixed;
+            bottom: 24px;
+            left: 32px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 100;
+            background: rgba(10, 25, 47, 0.45);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 6px 14px;
+        }
+        .bg-nav-btn {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            padding: 0;
+        }
+        .bg-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.85);
+            transform: scale(1.2);
+        }
+        .bg-nav-btn.active {
+            background: #60a5fa;
+            width: 22px;
+            border-radius: 8px;
+        }
+
+        /* Translucent Top Header */
+        .top-nav {
+            position: relative;
+            z-index: 10;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            background: rgba(10, 25, 47, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .nav-support {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .nav-support strong {
+            color: #ffffff;
+            font-weight: 600;
+            margin-left: 4px;
+        }
+
+        /* Center Login Container */
+        .login-wrapper {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 16px;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+            padding: 40px 36px;
+        }
+
+        .login-header {
+            margin-bottom: 24px;
+        }
+        .login-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.3px;
+        }
+
+        /* Role Segment Tabs: Customer vs Staff */
+        .role-tabs {
+            display: flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+        }
+        .role-tab {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 9px 12px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .role-tab.active {
+            background: #ffffff;
+            color: var(--text-main);
+            font-weight: 600;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-main);
+            margin-bottom: 7px;
+        }
+        .form-input {
+            width: 100%;
+            height: 44px;
+            padding: 0 14px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--text-main);
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .form-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+        }
+        .password-toggle:hover {
+            color: var(--text-main);
+        }
+
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+        .remember-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            cursor: pointer;
+            user-select: none;
+        }
+        .forgot-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Primary Action Button */
+        .btn-submit {
+            width: 100%;
+            height: 44px;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14.5px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        .btn-submit:hover {
+            background: var(--primary-hover);
+        }
+        .btn-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .register-prompt {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+        .register-prompt a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .register-prompt a:hover {
+            text-decoration: underline;
+        }
+
+        /* Alert Box */
+        .alert-error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 18px;
+            display: none;
+        }
+
+        /* Floating Demo Button */
+        .demo-pill {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.15s ease;
+        }
+        .demo-pill:hover {
+            background: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        /* Demo Profiles Modal */
+        .demo-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 25, 47, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .demo-modal {
+            background: #ffffff;
+            width: 100%;
+            max-width: 380px;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            padding: 24px;
+        }
+        .demo-modal h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .demo-item {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+        .demo-item:hover {
+            background: #f8fafc;
+        }
+        .demo-btn {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .demo-btn:hover {
+            background: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Modern Bank Architecture Background Carousel -->
+    <div class="bg-slider-container" id="bg-slider" aria-hidden="true">
+        <div class="bg-slide active" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2160&q=85');"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=2160&q=85');"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=2160&q=85');"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1554469384-e58fac16e23a?auto=format&fit=crop&w=2160&q=85');"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2160&q=85');"></div>
+        <div class="bg-dark-overlay"></div>
+    </div>
+
+    <!-- Top Navigation -->
+    <header class="top-nav">
+        <a href="/index.html" class="nav-brand">
+            <i data-lucide="shield" style="width: 22px; height: 22px; color: #60a5fa;"></i>
+            <span>SDBANK</span>
+        </a>
+        <div class="nav-support">
+            Helpline:<strong>1800 200 1042</strong>
+        </div>
+    </header>
+
+    <!-- Center Login Card -->
+    <main class="login-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <h1 class="login-title">Sign In</h1>
+            </div>
+
+            <!-- Role Tabs: Customer vs Staff -->
+            <div class="role-tabs">
+                <button type="button" class="role-tab active" id="tab-customer">Customer</button>
+                <button type="button" class="role-tab" id="tab-staff">Staff</button>
+            </div>
+
+            <!-- Error Message -->
+            <div id="login-error-alert" class="alert-error"></div>
+
+            <!-- Login Form -->
+            <form id="login-form">
+                <input type="hidden" name="portal_type" id="portal-type-input" value="customer">
+
+                <div class="form-group">
+                    <label class="form-label" for="login-email">Email or User ID</label>
+                    <input type="email" id="login-email" name="email" class="form-input" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="login-password">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="login-password" name="password" class="form-input" required autocomplete="current-password">
+                        <button type="button" class="password-toggle" id="toggle-pwd-btn" aria-label="Toggle password visibility">
+                            <i data-lucide="eye" style="width: 16px; height: 16px;"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label class="remember-label">
+                        <input type="checkbox" id="remember-me">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="/forgot-password.php" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-submit" id="btn-submit">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="register-prompt">
+                Don't have an account? <a href="/register.php">Open an Account</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modern Bank Scene Switcher -->
+    <div class="bg-nav-pills" id="bg-dots" aria-label="Modern bank scenes">
+        <button type="button" class="bg-nav-btn active" onclick="switchBgSlide(0)" title="Headquarters Tower"></button>
+        <button type="button" class="bg-nav-btn" onclick="switchBgSlide(1)" title="Corporate Banking Tower"></button>
+        <button type="button" class="bg-nav-btn" onclick="switchBgSlide(2)" title="Financial District"></button>
+        <button type="button" class="bg-nav-btn" onclick="switchBgSlide(3)" title="Modern Banking Plaza"></button>
+        <button type="button" class="bg-nav-btn" onclick="switchBgSlide(4)" title="Metropolitan Banking Center"></button>
+    </div>
+
+    <!-- Floating Demo Helper Button -->
+    <button type="button" class="demo-pill" onclick="openDemoModal()">
+        <i data-lucide="key" style="width: 14px; height: 14px; color: #1d4ed8;"></i>
+        <span>Demo Logins</span>
+    </button>
+
+    <!-- Demo Profiles Modal -->
+    <div id="demo-modal" class="demo-modal-overlay" onclick="if(event.target===this) closeDemoModal()">
+        <div class="demo-modal">
+            <h3>
+                <span>Test Profiles</span>
+                <button type="button" onclick="closeDemoModal()" style="border:none;background:none;cursor:pointer;font-size:20px;color:#64748b;">&times;</button>
+            </h3>
+            
+            <div class="demo-item">
+                <div>
+                    <div style="font-weight:600;">Sarah Jenkins</div>
+                    <div style="font-size:11px;color:#64748b;">Customer</div>
+                </div>
+                <button type="button" class="demo-btn" onclick="fillAndClose('customer', 'sarah.jenkins@example.com', 'Password@123')">Select</button>
+            </div>
+
+            <div class="demo-item">
+                <div>
+                    <div style="font-weight:600;">David Chen</div>
+                    <div style="font-size:11px;color:#64748b;">Employee</div>
+                </div>
+                <button type="button" class="demo-btn" onclick="fillAndClose('staff', 'employee@sdbank.com', 'Password@123')">Select</button>
+            </div>
+
+            <div class="demo-item">
+                <div>
+                    <div style="font-weight:600;">Eleanor Hughes</div>
+                    <div style="font-size:11px;color:#64748b;">Branch Manager</div>
+                </div>
+                <button type="button" class="demo-btn" onclick="fillAndClose('staff', 'manager@sdbank.com', 'Password@123')">Select</button>
+            </div>
+
+            <div class="demo-item">
+                <div>
+                    <div style="font-weight:600;">Alexander Vance</div>
+                    <div style="font-size:11px;color:#64748b;">Administrator</div>
+                </div>
+                <button type="button" class="demo-btn" onclick="fillAndClose('staff', 'admin@sdbank.com', 'Password@123')">Select</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Scripts -->
+    <script src="/assets/js/api.js?v=3.0.0"></script>
+    <script>
+        let currentPortal = 'customer';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (window.lucide) window.lucide.createIcons();
+
+            // Tabs: Customer vs Staff
+            const tabCustomer = document.getElementById('tab-customer');
+            const tabStaff = document.getElementById('tab-staff');
+            const portalInput = document.getElementById('portal-type-input');
+
+            tabCustomer.addEventListener('click', () => {
+                currentPortal = 'customer';
+                tabCustomer.classList.add('active');
+                tabStaff.classList.remove('active');
+                portalInput.value = 'customer';
+                clearError();
+            });
+
+            tabStaff.addEventListener('click', () => {
+                currentPortal = 'staff';
+                tabStaff.classList.add('active');
+                tabCustomer.classList.remove('active');
+                portalInput.value = 'staff';
+                clearError();
+            });
+
+            // Password Toggle
+            const toggleBtn = document.getElementById('toggle-pwd-btn');
+            const pwdInput = document.getElementById('login-password');
+            if (toggleBtn && pwdInput) {
+                toggleBtn.addEventListener('click', () => {
+                    const isPwd = pwdInput.type === 'password';
+                    pwdInput.type = isPwd ? 'text' : 'password';
+                    toggleBtn.innerHTML = `<i data-lucide="${isPwd ? 'eye-off' : 'eye'}" style="width:16px;height:16px;"></i>`;
+                    if (window.lucide) window.lucide.createIcons();
+                });
+            }
+
+            // Session / CSRF Check
+            try {
+                const res = await API.get('/api/auth.php', { action: 'check-session' });
+                if (res.data) {
+                    if (res.data.authenticated && res.data.user) {
+                        window.location.href = res.data.user.role === 'user' ? '/dashboard.php' : '/admin/index.php';
+                        return;
+                    }
+                    if (res.data.csrf_token) {
+                        const meta = document.getElementById('meta-csrf-token');
+                        if (meta) meta.setAttribute('content', res.data.csrf_token);
+                    }
+                }
+            } catch (e) {}
+
+            // Form Submit
+            const form = document.getElementById('login-form');
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                clearError();
+                const btn = document.getElementById('btn-submit');
+                btn.disabled = true;
+                btn.textContent = 'Signing in...';
+
+                try {
+                    const res = await API.postForm('/api/auth.php?action=login', form);
+                    window.location.href = res.data.redirect;
+                } catch (err) {
+                    showError(err.message || 'Invalid email or password.');
+                    btn.disabled = false;
+                    btn.textContent = 'Sign In';
+                }
+            });
+        });
+
+        function showError(msg) {
+            const el = document.getElementById('login-error-alert');
+            el.textContent = msg;
+            el.style.display = 'block';
+        }
+
+        function clearError() {
+            const el = document.getElementById('login-error-alert');
+            el.style.display = 'none';
+        }
+
+        function openDemoModal() {
+            document.getElementById('demo-modal').style.display = 'flex';
+        }
+
+        function closeDemoModal() {
+            document.getElementById('demo-modal').style.display = 'none';
+        }
+
+        function fillAndClose(portal, email, password) {
+            if (portal === 'customer') {
+                document.getElementById('tab-customer').click();
+            } else {
+                document.getElementById('tab-staff').click();
+            }
+            document.getElementById('login-email').value = email;
+            document.getElementById('login-password').value = password;
+            closeDemoModal();
+        }
+
+        // Modern Bank Background Slideshow Controller
+        let currentSlideIdx = 0;
+        let slideTimer = null;
+        const slides = document.querySelectorAll('.bg-slide');
+        const dots = document.querySelectorAll('.bg-nav-btn');
+
+        function switchBgSlide(idx) {
+            if (!slides.length) return;
+            slides[currentSlideIdx].classList.remove('active');
+            if (dots[currentSlideIdx]) dots[currentSlideIdx].classList.remove('active');
+            currentSlideIdx = (idx + slides.length) % slides.length;
+            slides[currentSlideIdx].classList.add('active');
+            if (dots[currentSlideIdx]) dots[currentSlideIdx].classList.add('active');
+            restartSlideTimer();
+        }
+
+        function nextSlide() {
+            if (!slides.length) return;
+            const nextIdx = (currentSlideIdx + 1) % slides.length;
+            slides[currentSlideIdx].classList.remove('active');
+            if (dots[currentSlideIdx]) dots[currentSlideIdx].classList.remove('active');
+            currentSlideIdx = nextIdx;
+            slides[currentSlideIdx].classList.add('active');
+            if (dots[currentSlideIdx]) dots[currentSlideIdx].classList.add('active');
+        }
+
+        function restartSlideTimer() {
+            if (slideTimer) clearInterval(slideTimer);
+            slideTimer = setInterval(nextSlide, 7000);
+        }
+
+        restartSlideTimer();
+    </script>
+</body>
+</html>
