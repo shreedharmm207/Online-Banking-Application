@@ -29,8 +29,11 @@ define('BANK_BRANCH', 'Nariman Point, Mumbai - 400021');
 define('CURRENCY_SYMBOL', '₹');
 define('CURRENCY_CODE', 'INR');
 
-// Base URLs
-$protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443)) ? "https://" : "http://";
+// Base URLs (supports HTTPS reverse proxies & tunnels)
+$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (isset($_SERVER['SERVER_PORT']) && (int)$_SERVER['SERVER_PORT'] === 443)
+    || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https');
+$protocol = $isHttps ? "https://" : "http://";
 $host = $_SERVER['HTTP_HOST'] ?? '127.0.0.1:8000';
 define('BASE_URL', $protocol . $host);
 
