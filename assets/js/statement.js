@@ -126,7 +126,7 @@ function renderStatementDocument(data) {
     }
 
     container.innerHTML = `
-        <div class="card" style="padding: 32px; background: #ffffff;">
+        <div class="card" style="padding: 32px; background: var(--bg-surface);">
             <!-- Official Bank Letterhead -->
             <div style="display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 24px; border-bottom: 2px solid var(--primary-900); margin-bottom: 28px;">
                 <div>
@@ -163,7 +163,7 @@ function renderStatementDocument(data) {
             </div>
 
             <!-- Financial Position Metrics Banner -->
-            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; background: #fafbfd; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 28px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px;">
                 <div>
                     <div style="font-size: 11.5px; color: var(--text-muted); font-weight: 500;">Opening Balance</div>
                     <div style="font-size: 18px; font-weight: 700; color: var(--text-primary); margin-top: 4px;">${summary.formatted_opening_balance}</div>

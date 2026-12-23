@@ -174,21 +174,21 @@ require_once __DIR__ . '/includes/header.php';
 
                 <!-- Comparison Cards -->
                 <div class="grid-cols-3" style="margin-bottom: 20px;">
-                    <label style="border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; cursor: pointer; display: block; background: #fafbfd;">
+                    <label style="border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; cursor: pointer; display: block; background: var(--bg-subtle);">
                         <input type="radio" name="account_type" value="savings" checked style="margin-bottom: 8px;">
                         <div style="font-weight: 700; font-size: 14px; color: var(--text-primary);">Savings Account</div>
                         <div style="font-size: 12px; color: var(--success-700); font-weight: 600; margin: 4px 0;">3.50% Interest p.a.</div>
                         <div style="font-size: 11.5px; color: var(--text-muted);">Free RuPay/Visa Platinum Debit Card, zero maintenance for active salary accounts.</div>
                     </label>
 
-                    <label style="border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; cursor: pointer; display: block; background: #fafbfd;">
+                    <label style="border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; cursor: pointer; display: block; background: var(--bg-subtle);">
                         <input type="radio" name="account_type" value="current" style="margin-bottom: 8px;">
                         <div style="font-weight: 700; font-size: 14px; color: var(--text-primary);">Current Account</div>
                         <div style="font-size: 12px; color: var(--accent-700); font-weight: 600; margin: 4px 0;">High Volume Commercial</div>
                         <div style="font-size: 11.5px; color: var(--text-muted);">Higher daily IMPS/RTGS limits, free personalized cheque books, multi-user reconciliation.</div>
                     </label>
 
-                    <label style="border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; cursor: pointer; display: block; background: #fafbfd;">
+                    <label style="border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; cursor: pointer; display: block; background: var(--bg-subtle);">
                         <input type="radio" name="account_type" value="fixed_deposit" style="margin-bottom: 8px;">
                         <div style="font-weight: 700; font-size: 14px; color: var(--text-primary);">Fixed Term Deposit</div>
                         <div style="font-size: 12px; color: #b45309; font-weight: 600; margin: 4px 0;">6.80% Fixed Return</div>

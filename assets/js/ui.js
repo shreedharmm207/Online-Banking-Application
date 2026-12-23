@@ -214,6 +214,41 @@ const UI = (() => {
         });
     };
 
+    const applyThemeIcon = (theme) => {
+        document.querySelectorAll('.theme-toggle-icon').forEach(icon => {
+            icon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
+        });
+        document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+            btn.setAttribute('title', theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+            btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+        });
+        if (window.lucide) window.lucide.createIcons();
+    };
+
+    const getTheme = () => document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+    const setTheme = (theme) => {
+        const next = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+            localStorage.setItem('webank_theme', next);
+        } catch (e) {}
+        applyThemeIcon(next);
+        window.dispatchEvent(new CustomEvent('webank:themechange', { detail: { theme: next } }));
+        return next;
+    };
+
+    const toggleTheme = () => setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+
+    const initTheme = () => {
+        let saved = 'light';
+        try {
+            saved = localStorage.getItem('webank_theme') || 'light';
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+        applyThemeIcon(saved);
+    };
+
     // Close modal on click outside
     document.addEventListener('click', (e) => {
         if (e.target.classList && e.target.classList.contains('modal-overlay')) {
@@ -234,7 +269,11 @@ const UI = (() => {
         updateBalanceDisplays,
         isBalanceVisible: () => isBalanceVisible,
         setBtnLoading,
-        setupPasswordToggle
+        setupPasswordToggle,
+        getTheme,
+        setTheme,
+        toggleTheme,
+        initTheme
     };
 })();
 

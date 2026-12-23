@@ -29,16 +29,27 @@ $pageTitle = $pageTitle ?? 'Dashboard';
 
     <!-- Custom Banking Stylesheets -->
     <link rel="stylesheet" href="/assets/css/style.css?v=<?= APP_VERSION ?>">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('webank_theme') === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
 <div class="app-layout">
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeMobileSidebar()"></div>
     <!-- Sidebar Navigation -->
     <aside class="sidebar" id="app-sidebar">
         <div class="sidebar-header">
             <a href="/dashboard.php" class="brand-logo">
-                <i data-lucide="shield-check" style="width: 22px; height: 22px; color: #3b82f6;"></i>
+                <i data-lucide="shield-check" style="width: 22px; height: 22px; color: #60a5fa;"></i>
                 <span><?= APP_NAME ?></span>
             </a>
+            <button type="button" class="sidebar-close-btn" onclick="closeMobileSidebar()" aria-label="Close Menu">&times;</button>
         </div>
 
         <nav class="sidebar-nav">
@@ -139,6 +150,11 @@ $pageTitle = $pageTitle ?? 'Dashboard';
             </div>
 
             <div class="topbar-right">
+                <!-- Dark Mode Toggle -->
+                <button type="button" class="theme-toggle-btn" onclick="UI.toggleTheme()" title="Switch to Dark Mode" aria-label="Switch to Dark Mode">
+                    <i data-lucide="moon" class="theme-toggle-icon" style="width: 17px; height: 17px;"></i>
+                </button>
+
                 <!-- Balance Visibility Toggle -->
                 <button type="button" class="btn btn-secondary btn-sm" id="balance-visibility-toggle" title="Show/Hide Balances">
                     <i data-lucide="eye" id="balance-toggle-icon" style="width: 15px; height: 15px;"></i>

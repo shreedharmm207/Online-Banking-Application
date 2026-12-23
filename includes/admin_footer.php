@@ -115,6 +115,7 @@ declare(strict_types=1);
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
+        UI.initTheme();
         if (window.lucide) {
             window.lucide.createIcons();
         }
@@ -126,10 +127,23 @@ declare(strict_types=1);
 
     function toggleAdminSidebar() {
         const sidebar = document.getElementById('admin-sidebar');
+        const backdrop = document.getElementById('admin-sidebar-backdrop');
         if (sidebar) {
-            sidebar.classList.toggle('mobile-open');
+            const isOpen = sidebar.classList.toggle('mobile-open');
+            if (backdrop) backdrop.classList.toggle('active', isOpen);
         }
     }
+
+    function closeAdminSidebar() {
+        const sidebar = document.getElementById('admin-sidebar');
+        const backdrop = document.getElementById('admin-sidebar-backdrop');
+        if (sidebar) sidebar.classList.remove('mobile-open');
+        if (backdrop) backdrop.classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAdminSidebar();
+    });
 
     function confirmAdminSignOut() {
         UI.confirmModal(

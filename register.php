@@ -33,19 +33,24 @@ $csrfToken = CSRF::getToken();
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: #f8fafc;
+            background-color: var(--bg-page);
             padding: 36px 16px;
         }
         .register-card {
             width: 100%;
             max-width: 680px;
-            background-color: #ffffff;
+            background-color: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-lg);
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-            padding: 40px;
+            box-shadow: var(--shadow-sm);
+            padding: 36px 28px;
         }
     </style>
+    <script>
+        (function () {
+            try { if (localStorage.getItem('webank_theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
 <div class="register-container">

@@ -19,11 +19,11 @@ require_once __DIR__ . '/includes/header.php';
     </div>
 
     <!-- Total Net Balance Highlight Card -->
-    <div style="background: #ffffff; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 12px 20px; text-align: right;">
+    <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 12px 20px; text-align: right;">
         <div style="font-size: 11.5px; font-weight: 600; text-transform: uppercase; color: var(--text-muted);">
             Total Balance
         </div>
-        <div id="total-balance-display" data-balance-value="0.00" style="font-size: 24px; font-weight: 800; color: var(--primary-900); margin-top: 2px;">
+        <div id="total-balance-display" class="tabular-nums" data-balance-value="0.00" style="font-size: 24px; font-weight: 800; color: var(--text-primary); margin-top: 2px;">
             ₹ 0.00
         </div>
     </div>

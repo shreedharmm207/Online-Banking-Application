@@ -159,10 +159,15 @@ function renderFinancialSummary(data) {
 function renderMonthlyChart(chartData) {
     const ctx = document.getElementById('monthlyActivityChart');
     if (!ctx || !window.Chart) return;
+    window.__lastMonthlyChartData = chartData;
 
     if (monthlyChartInstance) {
         monthlyChartInstance.destroy();
     }
+
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const textColor = isDark ? '#cbd5e1' : '#475569';
+    const gridColor = isDark ? 'rgba(148, 163, 184, 0.14)' : '#f1f5f9';
 
     monthlyChartInstance = new Chart(ctx, {
         type: 'bar',
@@ -172,14 +177,14 @@ function renderMonthlyChart(chartData) {
                 {
                     label: 'Credits (Inflow)',
                     data: chartData.income,
-                    backgroundColor: '#1d4ed8',
+                    backgroundColor: isDark ? '#3b82f6' : '#1d4ed8',
                     borderRadius: 4,
                     barPercentage: 0.6
                 },
                 {
                     label: 'Debits (Outflow)',
                     data: chartData.expense,
-                    backgroundColor: '#cbd5e1',
+                    backgroundColor: isDark ? '#334155' : '#cbd5e1',
                     borderRadius: 4,
                     barPercentage: 0.6
                 }
@@ -192,6 +197,7 @@ function renderMonthlyChart(chartData) {
                 legend: {
                     position: 'top',
                     labels: {
+                        color: textColor,
                         boxWidth: 12,
                         font: { family: 'Inter', size: 12 }
                     }
@@ -205,11 +211,12 @@ function renderMonthlyChart(chartData) {
             scales: {
                 x: {
                     grid: { display: false },
-                    ticks: { font: { family: 'Inter', size: 12 } }
+                    ticks: { color: textColor, font: { family: 'Inter', size: 12 } }
                 },
                 y: {
-                    grid: { color: '#f1f5f9' },
+                    grid: { color: gridColor },
                     ticks: {
+                        color: textColor,
                         font: { family: 'Inter', size: 11 },
                         callback: (val) => '₹ ' + Number(val).toLocaleString('en-IN')
                     }
@@ -218,6 +225,10 @@ function renderMonthlyChart(chartData) {
         }
     });
 }
+
+window.addEventListener('webank:themechange', () => {
+    if (window.__lastMonthlyChartData) renderMonthlyChart(window.__lastMonthlyChartData);
+});
 
 function renderRecentTransactions(transactions) {
     const container = document.getElementById('recent-transactions-tbody');

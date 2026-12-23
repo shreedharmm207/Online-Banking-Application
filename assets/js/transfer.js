@@ -75,7 +75,7 @@ function renderSenderAccountsSelect() {
 
     let html = '<option value="">-- Choose Debit Account --</option>';
     wizardState.accounts.forEach(acc => {
-        const lockNotice = acc.is_locked ? ' [🔒 LOCKED FOR DEBITS]' : '';
+        const lockNotice = acc.is_locked ? ' [LOCKED]' : '';
         html += `<option value="${acc.id}" data-balance="${acc.balance}" data-num="${acc.account_number}" ${acc.is_locked ? 'disabled' : ''}>
             ${escapeHtml(acc.display_name)} (${acc.masked_account_number}) - Available: ${UI.formatCurrency(acc.balance)}${lockNotice}
         </option>`;
@@ -185,10 +185,10 @@ function setupTransferEvents() {
                     statusEl.style.display = 'block';
                     if (res.data.is_internal) {
                         statusEl.className = 'badge badge-success';
-                        statusEl.innerHTML = `✓ Verified WEBANK Account: <strong>${escapeHtml(res.data.holder_name)}</strong>`;
+                        statusEl.innerHTML = `Verified WEBANK Account: <strong>${escapeHtml(res.data.holder_name)}</strong>`;
                     } else {
                         statusEl.className = 'badge badge-neutral';
-                        statusEl.innerHTML = `✓ Other Bank Beneficiary Account`;
+                        statusEl.innerHTML = `Other Bank Beneficiary Account`;
                     }
                 }
             } catch (err) {

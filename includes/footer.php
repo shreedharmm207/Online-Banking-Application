@@ -13,6 +13,30 @@ declare(strict_types=1);
     </div>
 </div>
 
+<!-- Mobile App Bottom Navigation Bar -->
+<nav class="mobile-bottom-nav" aria-label="Quick Mobile Navigation">
+    <a href="/dashboard.php" class="<?= ($activeNav ?? '') === 'dashboard' ? 'active' : '' ?>">
+        <i data-lucide="layout-dashboard" style="width: 19px; height: 19px;"></i>
+        <span>Home</span>
+    </a>
+    <a href="/accounts.php" class="<?= ($activeNav ?? '') === 'accounts' ? 'active' : '' ?>">
+        <i data-lucide="landmark" style="width: 19px; height: 19px;"></i>
+        <span>Accounts</span>
+    </a>
+    <a href="/transfer.php" class="<?= ($activeNav ?? '') === 'transfer' ? 'active' : '' ?>">
+        <i data-lucide="arrow-left-right" style="width: 19px; height: 19px;"></i>
+        <span>Transfer</span>
+    </a>
+    <a href="/qr-payments.php" class="<?= ($activeNav ?? '') === 'qr' ? 'active' : '' ?>">
+        <i data-lucide="qr-code" style="width: 19px; height: 19px;"></i>
+        <span>QR Pay</span>
+    </a>
+    <button type="button" onclick="toggleMobileSidebar()">
+        <i data-lucide="menu" style="width: 19px; height: 19px;"></i>
+        <span>More</span>
+    </button>
+</nav>
+
 <!-- Notifications Drawer / Popover -->
 <div id="notifications-overlay" class="modal-overlay">
     <div class="modal-dialog">
@@ -148,6 +172,7 @@ declare(strict_types=1);
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
+        UI.initTheme();
         if (window.lucide) {
             window.lucide.createIcons();
         }
@@ -161,10 +186,23 @@ declare(strict_types=1);
 
     function toggleMobileSidebar() {
         const sidebar = document.getElementById('app-sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
         if (sidebar) {
-            sidebar.classList.toggle('mobile-open');
+            const isOpen = sidebar.classList.toggle('mobile-open');
+            if (backdrop) backdrop.classList.toggle('active', isOpen);
         }
     }
+
+    function closeMobileSidebar() {
+        const sidebar = document.getElementById('app-sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        if (sidebar) sidebar.classList.remove('mobile-open');
+        if (backdrop) backdrop.classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMobileSidebar();
+    });
 
     async function toggleNotificationsPanel() {
         UI.openModal('notifications-overlay');

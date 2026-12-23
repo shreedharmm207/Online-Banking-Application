@@ -35,10 +35,10 @@ $csrfToken = CSRF::getToken();
         .auth-card {
             width: 100%;
             max-width: 440px;
-            background-color: #ffffff;
+            background-color: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-lg);
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+            box-shadow: var(--shadow-sm);
             padding: 36px 32px;
         }
     </style>

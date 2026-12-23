@@ -29,9 +29,19 @@ $adminPageAttr = $adminPageAttr ?? 'dashboard';
     <!-- Custom Banking Stylesheets -->
     <link rel="stylesheet" href="/assets/css/style.css?v=<?= APP_VERSION ?>">
     <link rel="stylesheet" href="/assets/css/admin.css?v=<?= APP_VERSION ?>">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('webank_theme') === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body data-admin-page="<?= htmlspecialchars($adminPageAttr) ?>">
 <div class="app-layout">
+    <div class="sidebar-backdrop" id="admin-sidebar-backdrop" onclick="closeAdminSidebar()"></div>
     <!-- Staff Sidebar Navigation -->
     <aside class="sidebar" id="admin-sidebar" style="background-color: #0c1a2e;">
         <div class="sidebar-header" style="border-bottom-color: rgba(255, 255, 255, 0.08);">
@@ -39,6 +49,7 @@ $adminPageAttr = $adminPageAttr ?? 'dashboard';
                 <i data-lucide="landmark" style="width: 22px; height: 22px; color: #60a5fa;"></i>
                 <span><?= APP_NAME ?></span>
             </a>
+            <button type="button" class="sidebar-close-btn" onclick="closeAdminSidebar()" aria-label="Close Menu">&times;</button>
         </div>
 
         <nav class="sidebar-nav">
@@ -108,6 +119,9 @@ $adminPageAttr = $adminPageAttr ?? 'dashboard';
             </div>
 
             <div class="topbar-right">
+                <button type="button" class="theme-toggle-btn" onclick="UI.toggleTheme()" title="Switch to Dark Mode" aria-label="Switch to Dark Mode">
+                    <i data-lucide="moon" class="theme-toggle-icon" style="width: 17px; height: 17px;"></i>
+                </button>
                 <span class="role-tag <?= htmlspecialchars($currentUser['role']) ?>">
                     <?= ucfirst(htmlspecialchars($currentUser['role'])) ?>
                 </span>

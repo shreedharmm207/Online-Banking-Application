@@ -115,26 +115,28 @@ $csrfToken = CSRF::getToken();
         .auth-card {
             width: 100%;
             max-width: 440px;
-            background-color: #ffffff;
+            background-color: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-lg);
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.18);
             padding: 36px 32px;
         }
         .auth-header {
             text-align: center;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
         .auth-brand {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 800;
-            color: var(--primary-900);
+            color: var(--text-primary);
             letter-spacing: 0.5px;
             text-decoration: none;
-            margin-bottom: 8px;
         }
         .auth-portal-tabs {
             display: grid;
@@ -156,7 +158,7 @@ $csrfToken = CSRF::getToken();
             transition: var(--transition);
         }
         .portal-tab-btn.active {
-            background-color: #ffffff;
+            background-color: var(--bg-surface);
             color: var(--text-primary);
             font-weight: 600;
             box-shadow: var(--shadow-xs);
@@ -180,6 +182,15 @@ $csrfToken = CSRF::getToken();
             border-bottom: none;
         }
     </style>
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('webank_theme') === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
 
@@ -197,9 +208,12 @@ $csrfToken = CSRF::getToken();
     <div class="auth-card">
         <div class="auth-header">
             <a href="/login.php" class="auth-brand">
-                <i data-lucide="shield" style="width: 26px; height: 26px; color: #1d4ed8;"></i>
+                <i data-lucide="shield" style="width: 24px; height: 24px; color: #3b82f6;"></i>
                 <span><?= APP_NAME ?></span>
             </a>
+            <button type="button" class="theme-toggle-btn" onclick="UI.toggleTheme()" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+                <i data-lucide="moon" class="theme-toggle-icon" style="width: 16px; height: 16px;"></i>
+            </button>
         </div>
 
         <!-- Portal Role Selector Tabs -->
@@ -286,7 +300,7 @@ $csrfToken = CSRF::getToken();
 </button>
 
 <div id="demo-modal" class="modal-overlay" style="display: none; align-items: center; justify-content: center; z-index: 200;" onclick="if(event.target===this) this.style.display='none'">
-    <div style="background: #ffffff; width: 100%; max-width: 380px; border-radius: var(--radius-md); padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.15);">
+    <div style="background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-subtle); width: 100%; max-width: 380px; border-radius: var(--radius-md); padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.25);">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
             <h3 style="font-size: 16px; font-weight: 700;">Test Profiles</h3>
             <button type="button" onclick="document.getElementById('demo-modal').style.display='none'" style="border:none; background:none; cursor:pointer; font-size: 18px;">&times;</button>
@@ -328,6 +342,7 @@ $csrfToken = CSRF::getToken();
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
+        if (window.UI && UI.initTheme) UI.initTheme();
         if (window.lucide) {
             window.lucide.createIcons();
         }
