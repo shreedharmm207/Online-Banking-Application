@@ -1,5 +1,5 @@
 <?php
-// SDBANK Beneficiaries API Controller (INR ₹ Standard)
+// WEBANK Beneficiaries API Controller (INR ₹ Standard)
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config/config.php';
@@ -69,7 +69,7 @@ switch ($action) {
         $acc = $stmt->fetch();
 
         if ($acc) {
-            jsonResponse(true, 'Verified SDBANK account.', [
+            jsonResponse(true, 'Verified WEBANK account.', [
                 'is_internal' => true,
                 'bank_name' => BANK_FULL_NAME,
                 'ifsc_code' => $acc['ifsc_code'] ?: BANK_IFSC,
@@ -119,13 +119,13 @@ switch ($action) {
             jsonResponse(false, 'You cannot register your own account as an external beneficiary.', [], 400);
         }
 
-        // If SDBANK, verify existence
-        if (strpos(strtoupper($bankName), 'SDBANK') !== false || $ifscCode === BANK_IFSC) {
+        // If WEBANK, verify existence
+        if (strpos(strtoupper($bankName), 'WEBANK') !== false || $ifscCode === BANK_IFSC) {
             $accCheck = $db->prepare('SELECT id, status FROM accounts WHERE account_number = :num LIMIT 1');
             $accCheck->execute([':num' => $accountNumber]);
             $foundAcc = $accCheck->fetch();
             if (!$foundAcc) {
-                jsonResponse(false, 'The SDBANK account number does not exist.', [], 404);
+                jsonResponse(false, 'The WEBANK account number does not exist.', [], 404);
             }
         }
 

@@ -1,9 +1,9 @@
 /**
- * SDBANK UI Interaction & Notification Helper Module (INR ₹ Edition)
+ * WEBANK UI Interaction & Notification Helper Module (INR ₹ Edition)
  */
 
 const UI = (() => {
-    let isBalanceVisible = sessionStorage.getItem('sdbank_balance_visible') !== 'false';
+    let isBalanceVisible = sessionStorage.getItem('webank_balance_visible') !== 'false';
 
     const showToast = (message, type = 'info', title = '') => {
         let container = document.getElementById('toast-container');
@@ -159,7 +159,7 @@ const UI = (() => {
 
     const toggleBalanceVisibility = () => {
         isBalanceVisible = !isBalanceVisible;
-        sessionStorage.setItem('sdbank_balance_visible', isBalanceVisible);
+        sessionStorage.setItem('webank_balance_visible', isBalanceVisible);
         updateBalanceDisplays();
         return isBalanceVisible;
     };

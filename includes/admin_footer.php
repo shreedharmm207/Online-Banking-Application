@@ -1,8 +1,15 @@
 <?php
-// SDBANK Enterprise Staff & Admin Portal Footer
+// WEBANK Enterprise Staff & Admin Portal Footer
 declare(strict_types=1);
 ?>
         </main>
+        <footer class="app-footer">
+            <div class="app-footer-brand">&copy; <?= date('Y') ?> <?= BANK_FULL_NAME ?> All rights reserved.</div>
+            <div class="app-footer-meta">
+                <span>Operations Portal</span>
+                <span>IFSC: <strong class="mono-code" style="color:var(--text-secondary);"><?= BANK_IFSC ?></strong></span>
+            </div>
+        </footer>
     </div>
 </div>
 
@@ -110,6 +117,10 @@ declare(strict_types=1);
     document.addEventListener('DOMContentLoaded', () => {
         if (window.lucide) {
             window.lucide.createIcons();
+        }
+        if (new URLSearchParams(window.location.search).get('welcome') === '1') {
+            UI.showToast('Signed in securely to WEBANK Operations.', 'success', 'Welcome, <?= $currentUser['role'] === 'admin' ? 'Administrator' : ucfirst(htmlspecialchars($currentUser['role'])) ?>');
+            window.history.replaceState({}, document.title, window.location.pathname);
         }
     });
 

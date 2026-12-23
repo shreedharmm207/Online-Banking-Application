@@ -1,5 +1,5 @@
 <?php
-// SDBANK Enterprise Staff & Admin Dashboard
+// WEBANK Enterprise Staff & Admin Dashboard
 declare(strict_types=1);
 
 $activeNav = 'dashboard';
@@ -8,10 +8,27 @@ $adminPageAttr = 'dashboard';
 require_once __DIR__ . '/../includes/admin_header.php';
 ?>
 
-<div style="margin-bottom: 24px;">
-    <h1 style="font-size: 22px; font-weight: 700; color: var(--text-primary); margin: 0;">
-        Operations Overview
-    </h1>
+<?php
+$roleHeading = match ($currentUser['role']) {
+    'manager' => 'Manager',
+    'employee' => 'Employee',
+    'admin' => 'Administrator',
+    default => 'Staff'
+};
+?>
+<div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+    <div>
+        <h1 style="font-size: 24px; font-weight: 700; color: var(--text-primary); margin: 0;">
+            Welcome, <?= htmlspecialchars($roleHeading) ?>
+        </h1>
+        <div style="font-size: 13.5px; color: var(--text-secondary); margin-top: 4px;">
+            <?= htmlspecialchars($currentUser['first_name'] . ' ' . $currentUser['last_name']) ?> &middot; Operations Overview
+        </div>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <a href="/admin/loans.php" class="btn btn-secondary btn-sm">Loan Queue</a>
+        <a href="/admin/support.php" class="btn btn-secondary btn-sm">Support Tickets</a>
+    </div>
 </div>
 
 <!-- 7 Key Financial Metrics Grid -->

@@ -1,5 +1,5 @@
 <?php
-// SDBANK Customer Banking Dashboard (INR ₹ Standard)
+// WEBANK Customer Banking Dashboard (INR ₹ Standard)
 declare(strict_types=1);
 
 $activeNav = 'dashboard';
@@ -11,10 +11,10 @@ require_once __DIR__ . '/includes/header.php';
 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px;">
     <div>
         <h1 style="font-size: 24px; font-weight: 700; color: var(--text-primary); margin: 0;">
-            <?= htmlspecialchars($currentUser['first_name'] . ' ' . $currentUser['last_name']) ?>
+            Welcome, Customer
         </h1>
-        <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
-            IFSC: <strong style="font-family: monospace;"><?= BANK_IFSC ?></strong>
+        <div style="font-size: 13.5px; color: var(--text-secondary); margin-top: 4px;">
+            <?= htmlspecialchars($currentUser['first_name'] . ' ' . $currentUser['last_name']) ?> &middot; IFSC: <strong style="font-family: monospace;"><?= BANK_IFSC ?></strong>
         </div>
     </div>
 
@@ -32,28 +32,44 @@ require_once __DIR__ . '/includes/header.php';
 <!-- Quick Action Buttons Strip -->
 <div class="quick-actions-bar">
     <a href="/transfer.php" class="quick-action-btn">
-        <i data-lucide="arrow-left-right"></i>
+        <i data-lucide="arrow-left-right" style="width:16px;height:16px;"></i>
         <span>Transfer</span>
     </a>
+    <a href="/payments.php" class="quick-action-btn">
+        <i data-lucide="wallet" style="width:16px;height:16px;"></i>
+        <span>Pay & Bills</span>
+    </a>
+    <a href="/qr-payments.php" class="quick-action-btn">
+        <i data-lucide="qr-code" style="width:16px;height:16px;"></i>
+        <span>QR Pay</span>
+    </a>
     <button type="button" class="quick-action-btn" onclick="UI.openModal('deposit-modal')">
-        <i data-lucide="plus-circle"></i>
+        <i data-lucide="plus-circle" style="width:16px;height:16px;"></i>
         <span>Deposit</span>
     </button>
     <button type="button" class="quick-action-btn" onclick="UI.openModal('withdraw-modal')">
-        <i data-lucide="minus-circle"></i>
+        <i data-lucide="minus-circle" style="width:16px;height:16px;"></i>
         <span>Withdraw</span>
     </button>
-    <a href="/beneficiaries.php" class="quick-action-btn">
-        <i data-lucide="users"></i>
-        <span>Beneficiaries</span>
+    <a href="/cards.php" class="quick-action-btn">
+        <i data-lucide="credit-card" style="width:16px;height:16px;"></i>
+        <span>Debit Cards</span>
     </a>
-    <a href="/transactions.php" class="quick-action-btn">
-        <i data-lucide="receipt"></i>
-        <span>Passbook</span>
+    <a href="/fixed-deposits.php" class="quick-action-btn">
+        <i data-lucide="piggy-bank" style="width:16px;height:16px;"></i>
+        <span>Fixed Deposits</span>
     </a>
-    <a href="/statement.php" class="quick-action-btn">
-        <i data-lucide="file-text"></i>
-        <span>Statements</span>
+    <a href="/loans.php" class="quick-action-btn">
+        <i data-lucide="briefcase" style="width:16px;height:16px;"></i>
+        <span>Loans</span>
+    </a>
+    <a href="/analytics.php" class="quick-action-btn">
+        <i data-lucide="pie-chart" style="width:16px;height:16px;"></i>
+        <span>Analytics</span>
+    </a>
+    <a href="/assistance.php" class="quick-action-btn">
+        <i data-lucide="headphones" style="width:16px;height:16px;"></i>
+        <span>Assistance</span>
     </a>
 </div>
 
@@ -62,6 +78,31 @@ require_once __DIR__ . '/includes/header.php';
     <div class="card" style="padding: 24px;">
         <div class="empty-state">Loading accounts...</div>
     </div>
+</div>
+
+<!-- Banking Products Snapshot -->
+<div class="grid-cols-3" style="margin-bottom: 24px;">
+    <a href="/fixed-deposits.php" class="metric-card" style="text-decoration:none;color:inherit;display:block;">
+        <div class="metric-header">
+            <span class="metric-label">Fixed Deposits</span>
+            <div class="metric-icon-box"><i data-lucide="piggy-bank" style="width:18px;height:18px;"></i></div>
+        </div>
+        <div class="metric-value" id="dash-fd-total" style="font-size:20px;">₹ 0.00</div>
+    </a>
+    <a href="/loans.php" class="metric-card" style="text-decoration:none;color:inherit;display:block;">
+        <div class="metric-header">
+            <span class="metric-label">Active Loans</span>
+            <div class="metric-icon-box" style="background:var(--warning-50);color:var(--warning-700);"><i data-lucide="briefcase" style="width:18px;height:18px;"></i></div>
+        </div>
+        <div class="metric-value" id="dash-loan-total" style="font-size:20px;">0 Active</div>
+    </a>
+    <a href="/cards.php" class="metric-card" style="text-decoration:none;color:inherit;display:block;">
+        <div class="metric-header">
+            <span class="metric-label">Debit Cards</span>
+            <div class="metric-icon-box" style="background:var(--success-50);color:var(--success-700);"><i data-lucide="credit-card" style="width:18px;height:18px;"></i></div>
+        </div>
+        <div class="metric-value" id="dash-cards-count" style="font-size:20px;">0 Active</div>
+    </a>
 </div>
 
 <!-- Monthly Activity & Financial Position Grid -->

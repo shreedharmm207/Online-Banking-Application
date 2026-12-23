@@ -1,5 +1,5 @@
 /**
- * SDBANK Customer Dashboard Controller (INR ₹ Standard)
+ * WEBANK Customer Dashboard Controller (INR ₹ Standard)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -22,11 +22,34 @@ async function loadDashboardData() {
         renderRecentTransactions(txData.data.transactions);
 
         loadNotificationsBadge();
+        loadProductsSnapshot();
 
     } catch (err) {
         console.error('Error loading dashboard:', err);
         UI.showToast('Failed to load dashboard components: ' + err.message, 'error');
     }
+}
+
+async function loadProductsSnapshot() {
+    try {
+        const [fdRes, loanRes, cardRes] = await Promise.all([
+            API.get('/api/fixed-deposits.php', { action: 'list' }),
+            API.get('/api/loans.php', { action: 'list' }),
+            API.get('/api/cards.php', { action: 'list' })
+        ]);
+        const fdEl = document.getElementById('dash-fd-total');
+        if (fdEl && fdRes.data.summary) fdEl.textContent = fdRes.data.summary.formatted_total_invested;
+        const loanEl = document.getElementById('dash-loan-total');
+        if (loanEl && loanRes.data.summary) {
+            const s = loanRes.data.summary;
+            loanEl.textContent = s.active_count > 0 ? s.formatted_outstanding : `${s.pending_count} Pending`;
+        }
+        const cardEl = document.getElementById('dash-cards-count');
+        if (cardEl && cardRes.data.cards) {
+            const active = cardRes.data.cards.filter(c => c.status === 'active').length;
+            cardEl.textContent = `${active} Active`;
+        }
+    } catch (e) {}
 }
 
 function renderAccountCards(data) {

@@ -1,5 +1,5 @@
 <?php
-// SDBANK Professional Multi-Role Portal Authentication
+// WEBANK Professional Multi-Role Portal Authentication
 declare(strict_types=1);
 
 require_once __DIR__ . '/config/config.php';
@@ -38,7 +38,7 @@ $csrfToken = CSRF::getToken();
     <link rel="stylesheet" href="/assets/css/style.css?v=<?= APP_VERSION ?>">
     <style>
         .auth-container {
-            min-height: 100vh;
+            min-height: calc(100vh - 52px);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -80,7 +80,7 @@ $csrfToken = CSRF::getToken();
         /* Modern Bank Scene Selector */
         .bg-nav-pills {
             position: fixed;
-            bottom: 24px;
+            bottom: 62px;
             left: 32px;
             display: flex;
             align-items: center;
@@ -261,11 +261,14 @@ $csrfToken = CSRF::getToken();
         </form>
 
         <div style="margin-top: 22px; text-align: center; font-size: 13px; color: var(--text-secondary);">
-            Don't have an SDBANK account?
+            Don't have a WEBANK account?
             <a href="/register.php" style="color: var(--accent-600); font-weight: 600; text-decoration: none;">Open Account</a>
         </div>
     </div>
 </div>
+<footer class="auth-copyright-footer">
+    &copy; <?= date('Y') ?> <?= BANK_FULL_NAME ?> All rights reserved.
+</footer>
 
 <!-- Modern Bank Scene Switcher -->
 <div class="bg-nav-pills" id="bg-dots" aria-label="Modern bank scenes">
@@ -277,7 +280,7 @@ $csrfToken = CSRF::getToken();
 </div>
 
 <!-- Floating Demo Accounts Button -->
-<button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('demo-modal').style.display='flex'" style="position: fixed; bottom: 20px; right: 20px; border-radius: 20px; padding: 6px 14px; font-size: 12px; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+<button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('demo-modal').style.display='flex'" style="position: fixed; bottom: 62px; right: 20px; border-radius: 20px; padding: 6px 14px; font-size: 12px; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
     <i data-lucide="key" style="width: 13px; height: 13px; color: #1d4ed8;"></i>
     <span>Demo Logins</span>
 </button>
@@ -300,21 +303,21 @@ $csrfToken = CSRF::getToken();
                 <div style="font-weight: 600; font-size: 13px;">David Chen</div>
                 <div style="font-size: 11px; color: var(--text-muted);">Employee</div>
             </div>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="quickFillAndClose('staff', 'employee@sdbank.com', 'Password@123')">Select</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="quickFillAndClose('staff', 'employee@webank.com', 'Password@123')">Select</button>
         </div>
         <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); margin-bottom: 8px;">
             <div>
                 <div style="font-weight: 600; font-size: 13px;">Eleanor Hughes</div>
                 <div style="font-size: 11px; color: var(--text-muted);">Branch Manager</div>
             </div>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="quickFillAndClose('staff', 'manager@sdbank.com', 'Password@123')">Select</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="quickFillAndClose('staff', 'manager@webank.com', 'Password@123')">Select</button>
         </div>
         <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
             <div>
                 <div style="font-weight: 600; font-size: 13px;">Alexander Vance</div>
                 <div style="font-size: 11px; color: var(--text-muted);">Administrator</div>
             </div>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="quickFillAndClose('staff', 'admin@sdbank.com', 'Password@123')">Select</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="quickFillAndClose('staff', 'admin@webank.com', 'Password@123')">Select</button>
         </div>
     </div>
 </div>

@@ -1,5 +1,5 @@
 <?php
-// SDBANK Beneficiary Management Page
+// WEBANK Beneficiary Management Page
 declare(strict_types=1);
 
 $activeNav = 'beneficiaries';
@@ -57,12 +57,12 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
                 <div class="form-group">
                     <label class="form-label" for="ben-ifsc">Beneficiary IFSC Code <span class="required">*</span></label>
-                    <input type="text" id="ben-ifsc" name="ifsc_code" class="form-control" value="SDBK0001042" placeholder="e.g. SDBK0001042" required style="font-family: monospace; text-transform: uppercase;">
-                    <div class="form-hint">Use SDBK0001042 for internal SDBANK transfers or valid branch IFSC for other commercial banks.</div>
+                    <input type="text" id="ben-ifsc" name="ifsc_code" class="form-control" value="WEBK0001042" placeholder="e.g. WEBK0001042" required style="font-family: monospace; text-transform: uppercase;">
+                    <div class="form-hint">Use WEBK0001042 for internal WEBANK transfers or valid branch IFSC for other commercial banks.</div>
                 </div>
                 <div class="form-group">
                     <label class="form-label" for="ben-bank">Financial Institution / Bank</label>
-                    <input type="text" id="ben-bank" name="bank_name" class="form-control" value="SDBANK">
+                    <input type="text" id="ben-bank" name="bank_name" class="form-control" value="WEBANK">
                 </div>
                 <div class="grid-cols-2">
                     <div class="form-group">

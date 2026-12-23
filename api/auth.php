@@ -1,5 +1,5 @@
 <?php
-// SDBANK Authentication API Controller
+// WEBANK Authentication API Controller
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config/config.php';
@@ -88,13 +88,21 @@ switch ($action) {
 
         AuditLogger::log('LOGIN_SUCCESS', (int)$user['id'], $user['role'], 'Session established.');
 
-        $redirectUrl = ($user['role'] === 'user') ? BASE_URL . '/dashboard.php' : BASE_URL . '/admin/index.php';
+        $redirectUrl = ($user['role'] === 'user') ? BASE_URL . '/dashboard.php?welcome=1' : BASE_URL . '/admin/index.php?welcome=1';
+        $roleLabel = match ($user['role']) {
+            'manager' => 'Manager',
+            'employee' => 'Employee',
+            'admin' => 'Administrator',
+            default => 'Customer'
+        };
 
-        jsonResponse(true, 'Authentication successful. Redirecting...', [
+        jsonResponse(true, "Welcome, {$roleLabel}! Redirecting...", [
             'redirect' => $redirectUrl,
+            'welcome_message' => "Welcome, {$roleLabel}",
             'user' => [
                 'id' => $user['id'],
                 'role' => $user['role'],
+                'role_label' => $roleLabel,
                 'name' => $_SESSION['user_name'],
                 'email' => $user['email']
             ],
@@ -143,7 +151,7 @@ switch ($action) {
         $checkStmt = $db->prepare('SELECT id FROM users WHERE email = :email LIMIT 1');
         $checkStmt->execute([':email' => $email]);
         if ($checkStmt->fetch()) {
-            jsonResponse(false, 'An account with this email address already exists in SDBANK.', [], 409);
+            jsonResponse(false, 'An account with this email address already exists in WEBANK.', [], 409);
         }
 
         try {
@@ -227,7 +235,7 @@ switch ($action) {
             // Welcome Notification
             $notif = $db->prepare('
                 INSERT INTO notifications (user_id, title, message, type)
-                VALUES (:uid, "Welcome to SDBANK", "Your new digital banking account has been successfully created and verified. Welcome aboard!", "system")
+                VALUES (:uid, "Welcome to WEBANK", "Your new digital banking account has been successfully created and verified. Welcome aboard!", "system")
             ');
             $notif->execute([':uid' => $newUserId]);
 
@@ -235,7 +243,7 @@ switch ($action) {
 
             AuditLogger::log('CUSTOMER_REGISTRATION', $newUserId, 'user', "Registered new customer account: {$accNum}");
 
-            jsonResponse(true, 'Registration successful! You may now sign in to your SDBANK account.', [
+            jsonResponse(true, 'Registration successful! You may now sign in to your WEBANK account.', [
                 'email' => $email,
                 'account_number' => $accNum
             ], 201);
@@ -276,7 +284,7 @@ switch ($action) {
             ]);
         } else {
             // Even if user not found, return generic success to prevent email enumeration
-            jsonResponse(true, 'If this email is registered with SDBANK, reset instructions have been dispatched.');
+            jsonResponse(true, 'If this email is registered with WEBANK, reset instructions have been dispatched.');
         }
         break;
 

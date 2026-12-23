@@ -1,8 +1,15 @@
 <?php
-// SDBANK Customer Portal Common Footer
+// WEBANK Customer Portal Common Footer
 declare(strict_types=1);
 ?>
         </main>
+        <footer class="app-footer">
+            <div class="app-footer-brand">&copy; <?= date('Y') ?> <?= BANK_FULL_NAME ?> All rights reserved.</div>
+            <div class="app-footer-meta">
+                <span>IFSC: <strong class="mono-code" style="color:var(--text-secondary);"><?= BANK_IFSC ?></strong></span>
+                <span>24x7 Helpline: <strong style="color:var(--text-secondary);">1800 200 1042</strong></span>
+            </div>
+        </footer>
     </div>
 </div>
 
@@ -87,7 +94,7 @@ declare(strict_types=1);
                 <div class="form-group">
                     <label class="form-label">Purpose / Method</label>
                     <select class="form-control" name="purpose">
-                        <option value="ATM Cash Withdrawal">ATM Cash Withdrawal (SDBANK Network)</option>
+                        <option value="ATM Cash Withdrawal">ATM Cash Withdrawal (WEBANK Network)</option>
                         <option value="Teller Cash Payout">Branch Counter Teller Cash Payout</option>
                         <option value="Direct Debit Settlement">Scheduled Electronic Direct Debit</option>
                     </select>
@@ -146,6 +153,10 @@ declare(strict_types=1);
         }
         UI.updateBalanceDisplays();
         populateGlobalModals();
+        if (new URLSearchParams(window.location.search).get('welcome') === '1') {
+            UI.showToast('Signed in securely to your WEBANK account.', 'success', 'Welcome, Customer');
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
     });
 
     function toggleMobileSidebar() {
@@ -223,7 +234,7 @@ declare(strict_types=1);
     function confirmSignOut() {
         UI.confirmModal(
             'Sign Out Confirmation',
-            'Are you sure you want to conclude your secure banking session with SDBANK?',
+            'Are you sure you want to conclude your secure banking session with WEBANK?',
             async () => {
                 try {
                     await API.post('/api/auth.php?action=logout');

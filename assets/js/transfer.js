@@ -1,5 +1,5 @@
 /**
- * SDBANK Multi-Step Money Transfer Wizard Controller (INR ₹ Edition)
+ * WEBANK Multi-Step Money Transfer Wizard Controller (INR ₹ Edition)
  * IMPS / NEFT / RTGS / Internal 24x7 settlements
  */
 
@@ -14,7 +14,7 @@ let wizardState = {
     selectedSenderAccount: null,
     recipientType: 'beneficiary', // 'beneficiary' or 'manual'
     recipientAccountNumber: '',
-    recipientIfsc: 'SDBK0001042',
+    recipientIfsc: 'WEBK0001042',
     recipientName: '',
     channel: 'IMPS',
     isInternal: false,
@@ -95,7 +95,7 @@ function renderBeneficiariesList() {
 
     let html = '<option value="">-- Select Saved Payee --</option>';
     wizardState.beneficiaries.forEach(b => {
-        html += `<option value="${b.account_number}" data-name="${b.beneficiary_name}" data-ifsc="${b.ifsc_code || 'SDBK0001042'}" data-bank="${b.bank_name}">
+        html += `<option value="${b.account_number}" data-name="${b.beneficiary_name}" data-ifsc="${b.ifsc_code || 'WEBK0001042'}" data-bank="${b.bank_name}">
             ${b.nickname} (${b.masked_account_number} • ${b.bank_name})
         </option>`;
     });
@@ -145,8 +145,8 @@ function setupTransferEvents() {
             if (opt && opt.value) {
                 wizardState.recipientAccountNumber = opt.value;
                 wizardState.recipientName = opt.getAttribute('data-name');
-                wizardState.recipientIfsc = opt.getAttribute('data-ifsc') || 'SDBK0001042';
-                wizardState.isInternal = (opt.getAttribute('data-bank') === 'SDBANK' || wizardState.recipientIfsc === 'SDBK0001042');
+                wizardState.recipientIfsc = opt.getAttribute('data-ifsc') || 'WEBK0001042';
+                wizardState.isInternal = (opt.getAttribute('data-bank') === 'WEBANK' || wizardState.recipientIfsc === 'WEBK0001042');
             } else {
                 wizardState.recipientAccountNumber = '';
                 wizardState.recipientName = '';
@@ -173,7 +173,7 @@ function setupTransferEvents() {
                 wizardState.recipientAccountNumber = accNum;
                 wizardState.recipientName = res.data.holder_name || '';
                 wizardState.isInternal = res.data.is_internal;
-                wizardState.recipientIfsc = res.data.ifsc_code || 'SDBK0001042';
+                wizardState.recipientIfsc = res.data.ifsc_code || 'WEBK0001042';
 
                 const ifscInput = document.getElementById('manual-recipient-ifsc');
                 if (ifscInput) ifscInput.value = wizardState.recipientIfsc;
@@ -185,7 +185,7 @@ function setupTransferEvents() {
                     statusEl.style.display = 'block';
                     if (res.data.is_internal) {
                         statusEl.className = 'badge badge-success';
-                        statusEl.innerHTML = `✓ Verified SDBANK Account: <strong>${escapeHtml(res.data.holder_name)}</strong>`;
+                        statusEl.innerHTML = `✓ Verified WEBANK Account: <strong>${escapeHtml(res.data.holder_name)}</strong>`;
                     } else {
                         statusEl.className = 'badge badge-neutral';
                         statusEl.innerHTML = `✓ Other Bank Beneficiary Account`;
@@ -263,7 +263,7 @@ async function handleWizardNext() {
             wizardState.recipientAccountNumber = accNum;
 
             const ifscInput = document.getElementById('manual-recipient-ifsc');
-            wizardState.recipientIfsc = ifscInput && ifscInput.value.trim() ? ifscInput.value.trim().toUpperCase() : 'SDBK0001042';
+            wizardState.recipientIfsc = ifscInput && ifscInput.value.trim() ? ifscInput.value.trim().toUpperCase() : 'WEBK0001042';
 
             const nameInput = document.getElementById('manual-recipient-name');
             wizardState.recipientName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'External Payee';

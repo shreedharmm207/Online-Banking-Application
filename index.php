@@ -1,5 +1,5 @@
 <?php
-// SDBANK Root Entry Point
+// WEBANK Root Entry Point
 declare(strict_types=1);
 
 require_once __DIR__ . '/config/config.php';

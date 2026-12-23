@@ -1,5 +1,5 @@
 <?php
-// SDBANK Customer Portal Common Header
+// WEBANK Customer Portal Common Header
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config/config.php';
@@ -44,27 +44,61 @@ $pageTitle = $pageTitle ?? 'Dashboard';
         <nav class="sidebar-nav">
             <a href="/dashboard.php" class="nav-link <?= $activeNav === 'dashboard' ? 'active' : '' ?>">
                 <i data-lucide="layout-dashboard"></i>
-                <span>Dashboard</span>
+                <span>Overview</span>
             </a>
             <a href="/accounts.php" class="nav-link <?= $activeNav === 'accounts' ? 'active' : '' ?>">
-                <i data-lucide="credit-card"></i>
+                <i data-lucide="landmark"></i>
                 <span>Accounts</span>
             </a>
+
+            <div class="nav-group-label">Payments</div>
             <a href="/transfer.php" class="nav-link <?= $activeNav === 'transfer' ? 'active' : '' ?>">
                 <i data-lucide="arrow-left-right"></i>
-                <span>Transfer</span>
+                <span>Fund Transfer</span>
+            </a>
+            <a href="/payments.php" class="nav-link <?= $activeNav === 'payments' ? 'active' : '' ?>">
+                <i data-lucide="wallet"></i>
+                <span>Pay & Bills</span>
+            </a>
+            <a href="/qr-payments.php" class="nav-link <?= $activeNav === 'qr' ? 'active' : '' ?>">
+                <i data-lucide="qr-code"></i>
+                <span>QR Payments</span>
             </a>
             <a href="/beneficiaries.php" class="nav-link <?= $activeNav === 'beneficiaries' ? 'active' : '' ?>">
                 <i data-lucide="users"></i>
                 <span>Beneficiaries</span>
             </a>
+
+            <div class="nav-group-label">Banking</div>
+            <a href="/cards.php" class="nav-link <?= $activeNav === 'cards' ? 'active' : '' ?>">
+                <i data-lucide="credit-card"></i>
+                <span>Debit Cards</span>
+            </a>
+            <a href="/fixed-deposits.php" class="nav-link <?= $activeNav === 'fd' ? 'active' : '' ?>">
+                <i data-lucide="piggy-bank"></i>
+                <span>Fixed Deposits</span>
+            </a>
+            <a href="/loans.php" class="nav-link <?= $activeNav === 'loans' ? 'active' : '' ?>">
+                <i data-lucide="briefcase"></i>
+                <span>Loans</span>
+            </a>
+
+            <div class="nav-group-label">Insights & Support</div>
             <a href="/transactions.php" class="nav-link <?= $activeNav === 'transactions' ? 'active' : '' ?>">
                 <i data-lucide="receipt"></i>
                 <span>Passbook</span>
             </a>
+            <a href="/analytics.php" class="nav-link <?= $activeNav === 'analytics' ? 'active' : '' ?>">
+                <i data-lucide="pie-chart"></i>
+                <span>Expense Analytics</span>
+            </a>
             <a href="/statement.php" class="nav-link <?= $activeNav === 'statement' ? 'active' : '' ?>">
                 <i data-lucide="file-text"></i>
                 <span>Statements</span>
+            </a>
+            <a href="/assistance.php" class="nav-link <?= $activeNav === 'assistance' ? 'active' : '' ?>">
+                <i data-lucide="headphones"></i>
+                <span>Banking Assistance</span>
             </a>
             <a href="/profile.php" class="nav-link <?= $activeNav === 'profile' ? 'active' : '' ?>">
                 <i data-lucide="user-check"></i>

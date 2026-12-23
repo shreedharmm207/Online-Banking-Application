@@ -1,5 +1,5 @@
 <?php
-// SDBANK Transactions API Controller (INR ₹ Standard)
+// WEBANK Transactions API Controller (INR ₹ Standard)
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config/config.php';
@@ -535,7 +535,7 @@ switch ($action) {
                     reference_id, account_id, counterparty_name, counterparty_account_number, counterparty_ifsc,
                     transaction_type, transfer_channel, direction, amount, fee, balance_after, description, status, category, created_at
                 ) VALUES (
-                    :ref, :acc_id, :cp_name, "DIRECT", "SDBK0001042", "deposit", "NEFT", "credit", :amt, 0.00, :bal_after, :desc, "completed", "Deposit", NOW()
+                    :ref, :acc_id, :cp_name, "DIRECT", "WEBK0001042", "deposit", "NEFT", "credit", :amt, 0.00, :bal_after, :desc, "completed", "Deposit", NOW()
                 )
             ');
             $ins->execute([
@@ -622,7 +622,7 @@ switch ($action) {
                     reference_id, account_id, counterparty_name, counterparty_account_number, counterparty_ifsc,
                     transaction_type, transfer_channel, direction, amount, fee, balance_after, description, status, category, created_at
                 ) VALUES (
-                    :ref, :acc_id, :cp_name, "CASH/ATM", "SDBK0001042", "withdrawal", "INTERNAL", "debit", :amt, 0.00, :bal_after, :desc, "completed", "Cash", NOW()
+                    :ref, :acc_id, :cp_name, "CASH/ATM", "WEBK0001042", "withdrawal", "INTERNAL", "debit", :amt, 0.00, :bal_after, :desc, "completed", "Cash", NOW()
                 )
             ');
             $ins->execute([
@@ -738,7 +738,7 @@ switch ($action) {
         jsonResponse(true, 'Statement generated.', [
             'bank_info' => [
                 'name' => BANK_FULL_NAME,
-                'headquarters' => 'SDBANK House, Nariman Point, Mumbai - 400021',
+                'headquarters' => 'WEBANK House, Nariman Point, Mumbai - 400021',
                 'ifsc' => $account['ifsc_code'] ?: BANK_IFSC,
                 'micr' => BANK_MICR,
                 'branch' => $account['branch_name'] ?: BANK_BRANCH

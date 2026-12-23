@@ -1,5 +1,5 @@
 <?php
-// SDBANK Bank Statement Generator
+// WEBANK Bank Statement Generator
 declare(strict_types=1);
 
 $activeNav = 'statement';

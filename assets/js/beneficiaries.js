@@ -1,5 +1,5 @@
 /**
- * SDBANK Beneficiary Management Controller
+ * WEBANK Beneficiary Management Controller
  */
 
 let beneficiariesData = [];
@@ -65,7 +65,7 @@ function renderBeneficiaries(beneficiaries) {
                         </div>
                         <div style="display: flex; justify-content: space-between; margin-top: 4px;">
                             <span style="color: var(--text-muted);">IFSC Code:</span>
-                            <span style="font-family: monospace; font-weight: 600;">${escapeHtml(b.ifsc_code || 'SDBK0001042')}</span>
+                            <span style="font-family: monospace; font-weight: 600;">${escapeHtml(b.ifsc_code || 'WEBK0001042')}</span>
                         </div>
                         <div style="display: flex; justify-content: space-between; margin-top: 4px;">
                             <span style="color: var(--text-muted);">Bank:</span>

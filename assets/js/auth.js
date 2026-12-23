@@ -1,5 +1,5 @@
 /**
- * SDBANK Authentication Controller
+ * WEBANK Authentication Controller
  * Manages Customer Login, Staff Login, Registration, and Forgot/Reset Password workflows.
  */
 

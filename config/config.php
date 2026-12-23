@@ -1,5 +1,5 @@
 <?php
-// SDBANK Configuration
+// WEBANK Configuration
 declare(strict_types=1);
 
 // Configure secure local session storage
@@ -17,13 +17,13 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 // Application Constants
-define('APP_NAME', 'SDBANK');
+define('APP_NAME', 'WEBANK');
 define('APP_VERSION', '3.0.0');
 define('APP_ENV', 'production');
 
 // Banking Regulatory & Institutional Details (Indian Commercial Banking Standard)
-define('BANK_FULL_NAME', 'SDBANK Ltd.');
-define('BANK_IFSC', 'SDBK0001042');
+define('BANK_FULL_NAME', 'WEBANK Ltd.');
+define('BANK_IFSC', 'WEBK0001042');
 define('BANK_MICR', '400240002');
 define('BANK_BRANCH', 'Nariman Point, Mumbai - 400021');
 define('CURRENCY_SYMBOL', '₹');

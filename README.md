@@ -1,6 +1,6 @@
-# SDBANK – Professional Digital Banking Web Application
+# WEBANK – Professional Digital Banking Web Application
 
-**SDBANK** is an enterprise-grade digital banking web application architected with clean fintech design principles, secure double-entry transaction ledgers, role-based access control, and complete frontend-backend integration.
+**WEBANK** is an enterprise-grade digital banking web application architected with clean fintech design principles, secure double-entry transaction ledgers, role-based access control, and complete frontend-backend integration.
 
 ---
 
@@ -57,9 +57,9 @@
 | **Customer** | Sarah Jenkins | `sarah.jenkins@example.com` | `Password@123` |
 | **Customer** | Michael Ross | `michael.ross@example.com` | `Password@123` |
 | **Customer** | Elena Rostova | `elena.rostova@example.com` | `Password@123` |
-| **Banking Employee** | David Chen | `employee@sdbank.com` | `Password@123` |
-| **Branch Manager** | Eleanor Hughes | `manager@sdbank.com` | `Password@123` |
-| **System Admin** | Alexander Vance | `admin@sdbank.com` | `Password@123` |
+| **Banking Employee** | David Chen | `employee@webank.com` | `Password@123` |
+| **Branch Manager** | Eleanor Hughes | `manager@webank.com` | `Password@123` |
+| **System Admin** | Alexander Vance | `admin@webank.com` | `Password@123` |
 
 *Note: The login page includes quick-fill buttons for instant testing and evaluation.*
 
@@ -127,7 +127,7 @@ d:\Bank Management Software/
 
 ## 5. Running the Application
 
-1. **MySQL Service**: Ensure MariaDB/MySQL is active on port `3306` with database `sdbank`.
+1. **MySQL Service**: Ensure MariaDB/MySQL is active on port `3306` with database `WEBANK`.
 2. **Web Server**: Launch PHP's built-in web server:
    ```powershell
    php -S 127.0.0.1:8000 -t "d:\Bank Management Software"

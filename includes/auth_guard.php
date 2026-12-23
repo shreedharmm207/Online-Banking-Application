@@ -1,5 +1,5 @@
 <?php
-// SDBANK Authentication Guard & Authorization Service
+// WEBANK Authentication Guard & Authorization Service
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config/config.php';

@@ -1,5 +1,5 @@
 <?php
-// SDBANK Customer Profile & Security Settings
+// WEBANK Customer Profile & Security Settings
 declare(strict_types=1);
 
 $activeNav = 'profile';

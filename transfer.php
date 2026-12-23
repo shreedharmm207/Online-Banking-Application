@@ -1,5 +1,5 @@
 <?php
-// SDBANK Funds Transfer Portal (INR ₹ Standard)
+// WEBANK Funds Transfer Portal (INR ₹ Standard)
 declare(strict_types=1);
 
 $activeNav = 'transfer';
@@ -52,7 +52,7 @@ require_once __DIR__ . '/includes/header.php';
                 <div id="wizard-step-pane-1">
                     <div style="font-size: 15px; font-weight: 600; margin-bottom: 6px;">Step 1: Choose Source Debit Account</div>
                     <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
-                        Select which of your active SDBANK accounts will fund this transfer.
+                        Select which of your active WEBANK accounts will fund this transfer.
                     </p>
 
                     <div class="form-group">
@@ -114,7 +114,7 @@ require_once __DIR__ . '/includes/header.php';
 
                             <div class="form-group">
                                 <label class="form-label" for="manual-recipient-ifsc">Bank IFSC Code <span class="required">*</span></label>
-                                <input type="text" id="manual-recipient-ifsc" class="form-control" placeholder="e.g. SDBK0001042 or HDFC0000060" value="<?= BANK_IFSC ?>" style="text-transform: uppercase;">
+                                <input type="text" id="manual-recipient-ifsc" class="form-control" placeholder="e.g. WEBK0001042 or HDFC0000060" value="<?= BANK_IFSC ?>" style="text-transform: uppercase;">
                             </div>
                         </div>
 
@@ -160,7 +160,7 @@ require_once __DIR__ . '/includes/header.php';
                                 <option value="RTGS">RTGS (Real-Time Gross Settlement - For ₹2L+)</option>
                                 <option value="UPI">UPI Direct VPA Link</option>
                             </select>
-                            <div class="form-hint">Internal SDBANK transfers settle instantly with zero charge.</div>
+                            <div class="form-hint">Internal WEBANK transfers settle instantly with zero charge.</div>
                         </div>
                     </div>
 
@@ -322,7 +322,7 @@ require_once __DIR__ . '/includes/header.php';
                         </div>
 
                         <div class="receipt-footer">
-                            Issued by SDBANK Ltd. IFSC: <?= BANK_IFSC ?> • Registered with Reserve Bank of India.
+                            Issued by WEBANK Ltd. IFSC: <?= BANK_IFSC ?> • Registered with Reserve Bank of India.
                         </div>
                     </div>
 

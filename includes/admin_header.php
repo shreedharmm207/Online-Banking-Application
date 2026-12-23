@@ -1,5 +1,5 @@
 <?php
-// SDBANK Enterprise Staff & Admin Portal Header
+// WEBANK Enterprise Staff & Admin Portal Header
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config/config.php';
@@ -52,11 +52,19 @@ $adminPageAttr = $adminPageAttr ?? 'dashboard';
             </a>
             <a href="/admin/approvals.php" class="nav-link <?= $activeNav === 'approvals' ? 'active' : '' ?>">
                 <i data-lucide="check-square"></i>
-                <span>Approvals</span>
+                <span>Account Approvals</span>
+            </a>
+            <a href="/admin/loans.php" class="nav-link <?= $activeNav === 'loans' ? 'active' : '' ?>">
+                <i data-lucide="briefcase"></i>
+                <span>Loan Applications</span>
             </a>
             <a href="/admin/transactions.php" class="nav-link <?= $activeNav === 'transactions' ? 'active' : '' ?>">
                 <i data-lucide="activity"></i>
                 <span>Ledger & Risk</span>
+            </a>
+            <a href="/admin/support.php" class="nav-link <?= $activeNav === 'support' ? 'active' : '' ?>">
+                <i data-lucide="life-buoy"></i>
+                <span>Support Tickets</span>
             </a>
             <a href="/admin/audit-logs.php" class="nav-link <?= $activeNav === 'audit-logs' ? 'active' : '' ?>">
                 <i data-lucide="shield-alert"></i>

@@ -1,5 +1,5 @@
 <?php
-// SDBANK Password Recovery & Reset Portal
+// WEBANK Password Recovery & Reset Portal
 declare(strict_types=1);
 
 require_once __DIR__ . '/config/config.php';

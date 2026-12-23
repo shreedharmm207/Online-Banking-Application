@@ -1,5 +1,5 @@
 <?php
-// SDBANK Notifications API Controller
+// WEBANK Notifications API Controller
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config/config.php';

@@ -1,5 +1,5 @@
 <?php
-// SDBANK Enterprise Audit Logger
+// WEBANK Enterprise Audit Logger
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config/database.php';

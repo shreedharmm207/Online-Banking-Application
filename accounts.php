@@ -1,5 +1,5 @@
 <?php
-// SDBANK Customer Accounts Management (INR ₹ Standard)
+// WEBANK Customer Accounts Management (INR ₹ Standard)
 declare(strict_types=1);
 
 $activeNav = 'accounts';
@@ -8,23 +8,23 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 
 <!-- Account Portfolio Header -->
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 14px;">
+<div class="portfolio-page-header">
     <div>
-        <h1 style="font-size: 22px; font-weight: 700; color: var(--text-primary); margin: 0;">My Accounts</h1>
-        <div style="font-size: 13px; color: var(--text-muted); margin-top: 3px;">
-            IFSC: <strong style="font-family: monospace; color: var(--text-secondary);"><?= BANK_IFSC ?></strong>
+        <h1 class="portfolio-page-title">Account Portfolio</h1>
+        <div class="portfolio-page-meta">
+            Home Branch IFSC: <strong class="mono-code"><?= BANK_IFSC ?></strong> &middot; Currency: <strong>INR (₹)</strong>
         </div>
     </div>
     <div>
         <button type="button" class="btn btn-primary" onclick="UI.openModal('apply-account-modal')">
             <i data-lucide="plus" style="width: 15px; height: 15px;"></i>
-            <span>Open Account</span>
+            <span>Open New Account</span>
         </button>
     </div>
 </div>
 
-<!-- Consolidated Net Worth Summary Bar -->
-<div class="grid-cols-4" style="margin-bottom: 24px;">
+<!-- Consolidated Summary Strip -->
+<div class="portfolio-summary-grid">
     <div class="metric-card">
         <div class="metric-header">
             <span class="metric-label">Total Balance</span>
@@ -32,7 +32,7 @@ require_once __DIR__ . '/includes/header.php';
                 <i data-lucide="wallet" style="width: 18px; height: 18px;"></i>
             </div>
         </div>
-        <div class="metric-value" id="accounts-overview-total" data-balance-value="0.00">₹ 0.00</div>
+        <div class="metric-value tabular-nums" id="accounts-overview-total" data-balance-value="0.00">₹ 0.00</div>
     </div>
 
     <div class="metric-card">
@@ -42,7 +42,7 @@ require_once __DIR__ . '/includes/header.php';
                 <i data-lucide="piggy-bank" style="width: 18px; height: 18px;"></i>
             </div>
         </div>
-        <div class="metric-value" id="accounts-savings-total" style="color: #15803d;">₹ 0.00</div>
+        <div class="metric-value tabular-nums" id="accounts-savings-total" style="color: #15803d;">₹ 0.00</div>
     </div>
 
     <div class="metric-card">
@@ -52,7 +52,7 @@ require_once __DIR__ . '/includes/header.php';
                 <i data-lucide="briefcase" style="width: 18px; height: 18px;"></i>
             </div>
         </div>
-        <div class="metric-value" id="accounts-current-total">₹ 0.00</div>
+        <div class="metric-value tabular-nums" id="accounts-current-total">₹ 0.00</div>
     </div>
 
     <div class="metric-card">
@@ -62,16 +62,16 @@ require_once __DIR__ . '/includes/header.php';
                 <i data-lucide="percent" style="width: 18px; height: 18px;"></i>
             </div>
         </div>
-        <div class="metric-value" style="color: #b45309;">3.50%</div>
+        <div class="metric-value tabular-nums" style="color: #b45309;">3.50% <span style="font-size:13px;font-weight:500;color:var(--text-secondary);">p.a.</span></div>
     </div>
 </div>
 
 <!-- Account Category Tabs -->
-<div class="tab-nav-bar">
-    <button type="button" class="tab-nav-item active" data-account-tab="all">All</button>
-    <button type="button" class="tab-nav-item" data-account-tab="savings">Savings</button>
-    <button type="button" class="tab-nav-item" data-account-tab="current">Current</button>
-    <button type="button" class="tab-nav-item" data-account-tab="fixed_deposit">Fixed Deposits</button>
+<div class="module-tabs" role="tablist" aria-label="Account Categories">
+    <button type="button" class="module-tab-btn active" data-account-tab="all">All Accounts</button>
+    <button type="button" class="module-tab-btn" data-account-tab="savings">Savings</button>
+    <button type="button" class="module-tab-btn" data-account-tab="current">Current</button>
+    <button type="button" class="module-tab-btn" data-account-tab="fixed_deposit">Fixed Deposits</button>
 </div>
 
 <!-- Accounts List Container -->
@@ -123,8 +123,8 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="form-group">
                     <label class="form-label" for="settings-lock-select">Debit Transaction Security Lock</label>
                     <select id="settings-lock-select" name="is_locked" class="form-control">
-                        <option value="0">✓ Unlocked – Normal Banking & Transfers Permitted</option>
-                        <option value="1">🔒 Locked – Block All Outgoing Transfers & Withdrawals (Security Freeze)</option>
+                        <option value="0">Unlocked – Normal Banking & Transfers Permitted</option>
+                        <option value="1">Locked – Block All Outgoing Transfers & Withdrawals</option>
                     </select>
                     <div class="form-hint">You can lock and unlock this account anytime without contacting customer service.</div>
                 </div>

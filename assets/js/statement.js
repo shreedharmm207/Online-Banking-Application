@@ -1,5 +1,5 @@
 /**
- * SDBANK Bank Statement Generator Controller (INR ₹ Standard)
+ * WEBANK Bank Statement Generator Controller (INR ₹ Standard)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -206,7 +206,7 @@ function renderStatementDocument(data) {
 
             <!-- Legal Disclaimer -->
             <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px; font-size: 11.5px; color: var(--text-muted); line-height: 1.6;">
-                This electronic account statement is computer-generated and verified by the SDBANK Central Processing Unit. Deposit accounts with SDBANK are insured by DICGC (Deposit Insurance and Credit Guarantee Corporation) up to ₹5,00,000 per depositor. For queries, visit your home branch or call 1800-SDBANK-HELP.
+                This electronic account statement is computer-generated and verified by the WEBANK Central Processing Unit. Deposit accounts with WEBANK are insured by DICGC (Deposit Insurance and Credit Guarantee Corporation) up to ₹5,00,000 per depositor. For queries, visit your home branch or call 1800-WEBANK-HELP.
             </div>
         </div>
     `;

@@ -1,5 +1,5 @@
 /**
- * SDBANK Customer Profile & Security Settings Controller
+ * WEBANK Customer Profile & Security Settings Controller
  */
 
 document.addEventListener('DOMContentLoaded', () => {

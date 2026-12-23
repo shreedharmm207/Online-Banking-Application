@@ -1,5 +1,5 @@
 <?php
-// SDBANK Enterprise Staff & Administrator API Controller (INR ₹ Standard)
+// WEBANK Enterprise Staff & Administrator API Controller (INR ₹ Standard)
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config/config.php';
@@ -328,7 +328,7 @@ switch ($action) {
                     $refId = 'TXN-' . date('Ymd') . '-' . mt_rand(100000, 999999);
                     $insTxn = $db->prepare('
                         INSERT INTO transactions (reference_id, account_id, counterparty_name, counterparty_account_number, counterparty_ifsc, transaction_type, transfer_channel, direction, amount, fee, balance_after, description, status, category)
-                        VALUES (:ref, :acc_id, "Application Opening Deposit", "INTERNAL", "SDBK0001042", "deposit", "NEFT", "credit", :amt, 0.00, :bal_after, "Initial Account Opening Credit", "completed", "Deposit")
+                        VALUES (:ref, :acc_id, "Application Opening Deposit", "INTERNAL", "WEBK0001042", "deposit", "NEFT", "credit", :amt, 0.00, :bal_after, "Initial Account Opening Credit", "completed", "Deposit")
                     ');
                     $insTxn->execute([
                         ':ref'       => $refId,

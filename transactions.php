@@ -1,5 +1,5 @@
 <?php
-// SDBANK Transaction History & Passbook (INR ₹ Standard)
+// WEBANK Transaction History & Passbook (INR ₹ Standard)
 declare(strict_types=1);
 
 $activeNav = 'transactions';

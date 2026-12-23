@@ -1,5 +1,5 @@
 <?php
-// SDBANK Accounts API Controller (INR ₹ Standard)
+// WEBANK Accounts API Controller (INR ₹ Standard)
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config/config.php';
@@ -15,7 +15,7 @@ $action = $_GET['action'] ?? $_POST['action'] ?? 'list';
 switch ($action) {
     case 'list':
         $stmt = $db->prepare('
-            SELECT id, account_number, nickname, account_type, currency, balance, daily_limit, is_locked, status, interest_rate, ifsc_code, branch_name, created_at
+            SELECT id, account_number, nickname, account_type, currency, balance, daily_limit, is_locked, status, interest_rate, ifsc_code, upi_id, branch_name, created_at
             FROM accounts
             WHERE user_id = :uid
             ORDER BY id ASC
@@ -62,6 +62,7 @@ switch ($action) {
                 'status' => $acc['status'],
                 'interest_rate' => (float)$acc['interest_rate'],
                 'ifsc_code' => $acc['ifsc_code'] ?: BANK_IFSC,
+                'upi_id' => $acc['upi_id'] ?: '',
                 'branch_name' => $acc['branch_name'] ?: BANK_BRANCH,
                 'created_at' => $acc['created_at'],
                 'formatted_date' => date('d M Y', strtotime($acc['created_at']))

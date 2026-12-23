@@ -1,5 +1,5 @@
 <?php
-// SDBANK Enterprise Ledger & Risk Monitoring
+// WEBANK Enterprise Ledger & Risk Monitoring
 declare(strict_types=1);
 
 $activeNav = 'transactions';

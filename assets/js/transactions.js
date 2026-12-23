@@ -1,5 +1,5 @@
 /**
- * SDBANK Transaction History & Ledger Controller (INR ₹ Standard)
+ * WEBANK Transaction History & Ledger Controller (INR ₹ Standard)
  */
 
 let txState = {
@@ -229,7 +229,7 @@ async function viewTransactionReceipt(referenceId) {
         setText('modal-receipt-date', t.date_formatted);
         setText('modal-receipt-amount', t.amount_formatted);
         setText('modal-receipt-sender', `${t.first_name} ${t.last_name} (A/C: ${t.account_number} • IFSC: ${t.sender_ifsc})`);
-        setText('modal-receipt-counterparty', `${t.counterparty_name} (${t.counterparty_account_number || 'N/A'} • IFSC: ${t.counterparty_ifsc || 'SDBK0001042'})`);
+        setText('modal-receipt-counterparty', `${t.counterparty_name} (${t.counterparty_account_number || 'N/A'} • IFSC: ${t.counterparty_ifsc || 'WEBK0001042'})`);
         setText('modal-receipt-type', `${t.transfer_channel || 'IMPS'} / ${t.transaction_type.toUpperCase()}`);
         setText('modal-receipt-desc', t.description);
         setText('modal-receipt-balance', t.balance_after_formatted);

@@ -1,5 +1,5 @@
 <?php
-// SDBANK Account Applications Approval Portal
+// WEBANK Account Applications Approval Portal
 declare(strict_types=1);
 
 $activeNav = 'approvals';

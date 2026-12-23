@@ -1,5 +1,5 @@
 /**
- * SDBANK Enterprise Staff & Administrator Portal Controller
+ * WEBANK Enterprise Staff & Administrator Portal Controller
  */
 
 let adminState = {

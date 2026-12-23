@@ -1,5 +1,5 @@
 <?php
-// SDBANK Enterprise Customer Directory & Dossier Management
+// WEBANK Enterprise Customer Directory & Dossier Management
 declare(strict_types=1);
 
 $activeNav = 'customers';

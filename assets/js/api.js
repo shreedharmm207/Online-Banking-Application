@@ -1,5 +1,5 @@
 /**
- * SDBANK Centralized API Service Client
+ * WEBANK Centralized API Service Client
  * Handles HTTP requests, CSRF token attachment, session expiration, and error formatting.
  */
 

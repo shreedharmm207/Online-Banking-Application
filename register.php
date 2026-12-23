@@ -1,5 +1,5 @@
 <?php
-// SDBANK Customer Registration & Onboarding Portal
+// WEBANK Customer Registration & Onboarding Portal
 declare(strict_types=1);
 
 require_once __DIR__ . '/config/config.php';
@@ -168,7 +168,7 @@ $csrfToken = CSRF::getToken();
             <div style="margin: 20px 0;">
                 <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--text-secondary); cursor: pointer;">
                     <input type="checkbox" required style="margin-top: 3px;">
-                    <span>I certify that all details submitted are accurate and agree to SDBANK electronic disclosure terms and privacy policy.</span>
+                    <span>I certify that all details submitted are accurate and agree to WEBANK electronic disclosure terms and privacy policy.</span>
                 </label>
             </div>
 
@@ -179,7 +179,7 @@ $csrfToken = CSRF::getToken();
         </form>
 
         <div style="margin-top: 24px; text-align: center; font-size: 13px; color: var(--text-secondary);">
-            Already possess an SDBANK customer account?
+            Already possess an WEBANK customer account?
             <a href="/login.php" style="color: var(--accent-600); font-weight: 600; text-decoration: none;">Sign In</a>
         </div>
     </div>

@@ -1,5 +1,5 @@
 <?php
-// SDBANK Enterprise System Audit Trail
+// WEBANK Enterprise System Audit Trail
 declare(strict_types=1);
 
 $activeNav = 'audit-logs';
