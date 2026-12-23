@@ -14,8 +14,14 @@ $pageTitle = $pageTitle ?? 'Dashboard';
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="csrf-token" content="<?= htmlspecialchars(CSRF::getToken(), ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="theme-color" content="#0c1a2e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="WEBANK">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
     <title><?= htmlspecialchars($pageTitle) ?> – <?= APP_NAME ?></title>
     
     <!-- Design System Typography & Icons -->
@@ -127,8 +133,12 @@ $pageTitle = $pageTitle ?? 'Dashboard';
                     <div class="user-role-text"><?= htmlspecialchars($currentUser['email']) ?></div>
                 </div>
             </div>
-            <div style="margin-top: 12px;">
-                <button type="button" class="btn btn-secondary btn-sm" style="width: 100%; justify-content: flex-start; color: #cbd5e1; border-color: rgba(255,255,255,0.12);" onclick="confirmSignOut()">
+            <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 6px;">
+                <button type="button" class="btn btn-secondary btn-sm" data-pwa-install style="display: none; width: 100%; justify-content: flex-start; color: #93c5fd; border-color: rgba(147,197,253,0.3); background: transparent;" onclick="WEBANK_PWA.install()">
+                    <i data-lucide="download" style="width: 14px; height: 14px;"></i>
+                    <span>Install Mobile App</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" style="width: 100%; justify-content: flex-start; color: #cbd5e1; border-color: rgba(255,255,255,0.12); background: transparent;" onclick="confirmSignOut()">
                     <i data-lucide="log-out" style="width: 14px; height: 14px;"></i>
                     <span>Sign Out</span>
                 </button>

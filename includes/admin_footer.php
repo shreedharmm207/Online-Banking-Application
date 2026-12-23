@@ -111,6 +111,7 @@ declare(strict_types=1);
 <!-- Global Core JS Modules -->
 <script src="/assets/js/api.js?v=<?= APP_VERSION ?>"></script>
 <script src="/assets/js/ui.js?v=<?= APP_VERSION ?>"></script>
+<script src="/assets/js/pwa.js?v=<?= APP_VERSION ?>"></script>
 <script src="/assets/js/admin.js?v=<?= APP_VERSION ?>"></script>
 
 <script>

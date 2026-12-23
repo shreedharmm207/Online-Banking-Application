@@ -1,0 +1,13 @@
+{
+  "appId": "com.webank.digitalbanking",
+  "appName": "WEBANK",
+  "webDir": "www",
+  "server": {
+    "url": "http://10.0.2.2:8000/index.html",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#0c1a2e"
+  }
+}

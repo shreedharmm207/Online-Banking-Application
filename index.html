@@ -2,8 +2,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="csrf-token" content="" id="meta-csrf-token">
+    <meta name="theme-color" content="#0c1a2e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="WEBANK">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
     <title>WEBANK – Sign In</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -467,6 +474,10 @@
             <div class="nav-support">
                 Helpline:<strong>1800 200 1042</strong>
             </div>
+            <button type="button" class="nav-theme-btn" data-pwa-install onclick="WEBANK_PWA.install()" title="Install WEBANK App" aria-label="Install WEBANK App" style="display:none;width:auto;padding:0 12px;gap:6px;font-size:12.5px;font-weight:600;">
+                <i data-lucide="download" style="width: 15px; height: 15px;"></i>
+                <span>Install App</span>
+            </button>
             <button type="button" class="nav-theme-btn" id="index-theme-btn" onclick="toggleIndexTheme()" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
                 <i data-lucide="moon" id="index-theme-icon" style="width: 16px; height: 16px;"></i>
             </button>
@@ -591,6 +602,7 @@
 
     <!-- Core Scripts -->
     <script src="/assets/js/api.js?v=3.0.0"></script>
+    <script src="/assets/js/pwa.js?v=3.0.0"></script>
     <script>
         let currentPortal = 'customer';
 
