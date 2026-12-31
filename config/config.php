@@ -37,12 +37,14 @@ $protocol = $isHttps ? "https://" : "http://";
 $host = $_SERVER['HTTP_HOST'] ?? '127.0.0.1:8000';
 define('BASE_URL', $protocol . $host);
 
-// Database Credentials
-define('DB_HOST', '127.0.0.1');
-define('DB_PORT', 3306);
-define('DB_NAME', 'sdbank');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+// Database Credentials (reads Render/cloud environment variables, falls back to local XAMPP defaults)
+define('DB_HOST', getenv('DB_HOST') !== false && getenv('DB_HOST') !== '' ? getenv('DB_HOST') : '127.0.0.1');
+define('DB_PORT', getenv('DB_PORT') !== false && getenv('DB_PORT') !== '' ? (int)getenv('DB_PORT') : 3306);
+define('DB_NAME', getenv('DB_NAME') !== false && getenv('DB_NAME') !== '' ? getenv('DB_NAME') : 'sdbank');
+define('DB_USER', getenv('DB_USER') !== false && getenv('DB_USER') !== '' ? getenv('DB_USER') : 'root');
+define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : '');
+define('DB_SSL', in_array(strtolower((string)(getenv('DB_SSL') ?: 'false')), ['1', 'true', 'yes', 'on'], true));
+define('DB_SSL_CA', getenv('DB_SSL_CA') !== false ? getenv('DB_SSL_CA') : '');
 
 // Financial Rules & Limits (in INR ₹)
 define('DAILY_TRANSFER_LIMIT', 1000000.00);    // ₹10,00,000.00 Daily Limit

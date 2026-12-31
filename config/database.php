@@ -27,6 +27,14 @@ class Database {
                 PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci"
             ];
 
+            // Enable TLS/SSL for managed MySQL hosts (e.g., TiDB Cloud, Aiven) when DB_SSL=true
+            if (defined('DB_SSL') && DB_SSL) {
+                $caPath = (defined('DB_SSL_CA') && DB_SSL_CA !== '') ? DB_SSL_CA : '/etc/ssl/certs/ca-certificates.crt';
+                if (file_exists($caPath)) {
+                    $options[PDO::MYSQL_ATTR_SSL_CA] = $caPath;
+                }
+            }
+
             try {
                 self::$instance = new PDO($dsn, DB_USER, DB_PASS, $options);
                 if (!self::$migrated) {
