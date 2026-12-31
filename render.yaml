@@ -9,15 +9,17 @@ services:
     envVars:
       - key: APP_ENV
         value: production
+      # Leave DB_HOST empty/default to use the bundled MariaDB backend,
+      # or set external MySQL credentials (TiDB Cloud / Aiven) for persistent storage.
       - key: DB_HOST
-        sync: false
+        value: "127.0.0.1"
       - key: DB_PORT
         value: "3306"
       - key: DB_NAME
-        sync: false
+        value: "sdbank"
       - key: DB_USER
-        sync: false
+        value: "root"
       - key: DB_PASS
-        sync: false
+        value: ""
       - key: DB_SSL
         value: "false"

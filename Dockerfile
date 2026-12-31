@@ -1,11 +1,27 @@
 FROM php:8.2-apache
 
-# Install PDO MySQL extension, CA certificates (for TLS MySQL like TiDB / Aiven), and enable rewrite/headers
+# Install PDO MySQL extension, CA certificates (for external TLS MySQL), and MariaDB (for all-in-one backend deploys)
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates \
+    && apt-get install -y --no-install-recommends ca-certificates mariadb-server mariadb-client \
     && docker-php-ext-install pdo pdo_mysql \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
+
+# Low-memory MariaDB tuning for Render Free (512 MB RAM)
+RUN { \
+        echo '[mysqld]'; \
+        echo 'bind-address = 127.0.0.1'; \
+        echo 'port = 3306'; \
+        echo 'innodb_buffer_pool_size = 32M'; \
+        echo 'innodb_log_file_size = 16M'; \
+        echo 'max_connections = 40'; \
+        echo 'performance_schema = OFF'; \
+        echo 'skip_name_resolve = ON'; \
+        echo 'character-set-server = utf8mb4'; \
+        echo 'collation-server = utf8mb4_unicode_ci'; \
+    } > /etc/mysql/mariadb.conf.d/99-webank.cnf \
+    && mkdir -p /run/mysqld \
+    && chown -R mysql:mysql /run/mysqld /var/lib/mysql
 
 # Set production-safe PHP defaults
 RUN { \
